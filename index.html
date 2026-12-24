@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+    <head>
+        <!-- charset: tells the browser to expect standard modern text (UTF-8). -->
+<meta charset="UTF-8" />
+<!-- viewport: makes the site scale correctly on phones instead of looking tiny. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- The text shown in the browser tab. -->
+<title>Bettina's Personal Website</title>
+<!-- A one-line summary search engines may show under the page's title. -->
+<meta name="description" content="Bettina K. Arkhurst, Ph.D. — founder, engineer, and researcher working on responsible technology and community-centered infrastructure." />
+<!-- Favicon: the circled "B" mark that shows in the browser tab / bookmarks.
+     It is an SVG (crisp at any size) embedded directly, matching the site logo. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
+<!-- The three lines below load two fonts from Google Fonts:
+     Cormorant Garamond (an elegant serif, used for headings) and
+     Work Sans (a clean sans-serif, used for body text). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     STYLES START HERE
+     Everything inside this style block controls how the page LOOKS.
+     ========================================================================== */
+
+
+  /* ---------- THEME TOKENS ---------- */
+  :root, [data-theme="light"]{
+    --bg:#fafbfa;            /* page background (near-white) */
+    --panel:#ffffff;         /* cards, the nav bar, pop-ups (pure white) */
+    --ink:#23262a;           /* main text color (almost black) */
+    --ink-soft:#575c62;      /* secondary / muted text (grey) */
+    --line:#e2e6e3;          /* thin divider lines */
+    --line-strong:#c3cbc5;   /* slightly darker divider lines */
+    --sage:#e7efe8;          /* soft sage-green fill */
+    --accent-sage:#4a6553;   /* green accent (links, small labels) */
+    --shadow:0 18px 46px -22px rgba(35,38,42,0.28);  /* soft drop shadow */
+    --overlay:rgba(35,38,42,0.45);                   /* dim layer behind pop-ups */
+    --toggle-bg:#eef2ef;     /* Day/Night switch track background */
+    --toggle-knob:#4a6553;   /* Day/Night switch knob color */
+    --blue-wash:#e2ecf7;     /* pale blue fill (blog card panel) */
+    --accent-blue:#2c5a8c;   /* dark blue lettering on that panel */
+    --green-1:#4a6553; --green-1-ink:#ffffff;   /* About buttons: dark → light green */
+    --green-2:#c8dccd; --green-2-ink:#1f2e24;
+    --green-3:#f1f6f2; --green-3-ink:#1f2e24;
+    --venture-bg:#c8dccd;    /* green band behind the Seraphire section */
+    --venture-ink:#1f2e24;   /* headings on that band */
+    --venture-soft:#34453a;  /* body text on that band */
+    --venture-accent:#2c4535;/* small label + button on that band */
+    --venture-btn-ink:#ffffff;
+  }
+  /* The SAME variable names, but different values. When <html> has
+     data-theme="dark", the browser uses these instead — instantly restyling
+     the whole page for dark mode. Colors were chosen to stay easy to read
+     (good contrast) against the dark background. */
+  [data-theme="dark"]{
+    --bg:#181a1c;
+    --panel:#212426;
+    --ink:#e8eae7;
+    --ink-soft:#a9afb2;
+    --line:#2f3336;
+    --line-strong:#454b4e;
+    --sage:#1f2a22;
+    --accent-sage:#9cc2a6;
+    --shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+    --overlay:rgba(0,0,0,0.62);
+    --toggle-bg:#2f3336;
+    --toggle-knob:#9cc2a6;
+    --blue-wash:#1b2633;
+    --accent-blue:#9cc3ec;
+    --green-1:#83ad8f; --green-1-ink:#14201a;
+    --green-2:#c4e0cb; --green-2-ink:#14201a;
+    --green-3:#eef5f0; --green-3-ink:#14201a;
+    --venture-bg:#1f3527;
+    --venture-ink:#eef5f0;
+    --venture-soft:#cfe0d4;
+    --venture-accent:#bfe8cc;
+    --venture-btn-ink:#14201a;
+  }
+
+  /* box-sizing:border-box makes width/height include padding & borders, which
+     makes sizing predictable. The * means "apply to every element". */
+  *{ box-sizing:border-box; }
+  /* Smooth-scroll when jumping to a section; scroll-padding stops the sticky
+     header from covering the spot we land on. */
+  html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+  /* Accessibility: if the visitor's device is set to "reduce motion", turn off
+     smooth scrolling and all animations so nothing moves unexpectedly. */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation:none !important; transition:none !important; }
+  }
+  /* Base look of the page body: default font, size, and comfortable line height.
+     The transition makes the color swap smoothly when toggling dark mode. */
+  /* Never scroll sideways, even if something pokes past the edge. "clip" (unlike
+     "hidden") doesn't break the sticky menu bar. */
+  html{ overflow-x:clip; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    overflow-x:clip;
+    font-family:'Work Sans', system-ui, sans-serif; font-weight:400;
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    transition:background .3s ease, color .3s ease;
+  }
+  /* Headings reset + the ".display" class swaps in the elegant serif font. */
+  h1,h2,h3{ margin:0; font-weight:400; letter-spacing:.005em; text-wrap:balance; }
+  p{ text-wrap:pretty; }
+  /* Browser surfaces themed from the palette */
+  ::selection{ background:color-mix(in srgb, var(--accent-sage) 24%, transparent); color:var(--ink); }
+  input, textarea{ caret-color:var(--accent-sage); accent-color:var(--accent-sage); }
+  .display{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:400; letter-spacing:.01em; }
+
+  /* ---------- typed heading animation ----------
+     Headings marked with the attribute data-typed get a blinking "|" cursor
+     while they are being typed out by JavaScript. ::after adds that cursor
+     character after the text. The @keyframes below make it blink. */
+  [data-typed]{ min-height:1.1em; }   /* reserve a line of height so nothing jumps */
+  [data-typed].typing::after, [data-typed].done-caret::after{
+    content:"|"; display:inline-block; margin-left:.06em; color:var(--accent-sage);
+    font-weight:400; animation:caret 1s step-end infinite;
+  }
+  @keyframes caret{ 50%{ opacity:0; } }   /* halfway through, the cursor is invisible → blink */
+  @media (prefers-reduced-motion: reduce){
+    [data-typed].typing::after, [data-typed].done-caret::after{ animation:none; content:""; }
+  }
+
+  /* Links use the green accent; on hover they turn to the main text color. */
+  a{ color:var(--accent-sage); text-underline-offset:3px; text-decoration-thickness:1px; }
+  a:hover{ color:var(--ink); }
+  /* A clearly visible outline when navigating by keyboard (Tab key) — important
+     for accessibility. :focus-visible only shows it for keyboard users. */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-sage); outline-offset:3px; border-radius:2px; }
+
+  /* "Skip to main content" — hidden off-screen until focused with the keyboard,
+     then it appears so screen-reader / keyboard users can jump past the nav. */
+  .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip-link{ position:absolute; left:1em; top:1em; background:var(--ink); color:var(--bg); padding:.7em 1.1em; z-index:400; border:none; cursor:pointer; font:inherit; font-size:.85rem;
+    clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+  .skip-link:focus{ clip-path:none; width:auto; height:auto; overflow:visible; }
+
+
+  /* Vertical spacing around each section, and two reusable width-limiting
+     wrappers that center content and stop lines from getting too wide. */
+  section{ padding:6rem 1.6rem; }
+  /* Where a jump (menu, buttons, or a link ending in #projects) stops: partway into
+     the section's top spacing, so its title sits just below the menu bar. A bigger
+     negative number lands further down. */
+  main > section:not(.hero){ scroll-margin-top:-52px; }
+  @media (min-width:1120px){ main > #venture{ scroll-margin-top:-80px; } }
+  #contactForm{ scroll-margin-top:22px; }
+  .wrap{ max-width:1080px; margin:0 auto; }
+  .wrap-narrow{ max-width:720px; margin:0 auto; }
+
+  /* ---------- navigation bar (the sticky header at the top) ----------
+     position:sticky keeps it pinned to the top as you scroll. The high z-index
+     (250) keeps it above everything else, including the full-screen mobile menu
+     so its close button stays reachable. */
+  header.nav{
+    position:sticky; top:0; z-index:250;
+    background:color-mix(in srgb, var(--bg) 90%, transparent);  /* slightly see-through */
+    backdrop-filter:blur(8px);   /* frosted-glass blur behind the bar */
+    border-bottom:1px solid var(--line);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:.85rem 1.6rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .brand{ display:flex; align-items:center; gap:.7rem; text-decoration:none; color:var(--ink); background:none; border:none; cursor:pointer; font:inherit; padding:0; }
+  .brand .mark{ flex:none; width:34px; height:34px; border:1px solid var(--line-strong); border-radius:50%; display:grid; place-items:center; font-family:'Cormorant Garamond', serif; font-size:1.15rem; color:var(--accent-sage); }
+  .brand .name{ font-size:.95rem; letter-spacing:.04em; white-space:nowrap; }   /* always one line */
+  .nav-right{ display:flex; align-items:center; gap:1.4rem; }
+  .nav-links{ display:flex; gap:1.4rem; flex-wrap:wrap; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; list-style:none; margin:0; padding:0; }
+  .nav-link{ background:none; border:none; cursor:pointer; font:inherit; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); padding:0; }
+  .nav-link:hover, .nav-link:focus-visible{ color:var(--ink); }
+
+  /* hamburger button — hidden on wide screens */
+  .hamburger{
+    display:none; width:42px; height:42px; padding:9px; border:1px solid var(--line-strong);
+    border-radius:8px; background:var(--toggle-bg); cursor:pointer;
+    flex-direction:column; justify-content:center; gap:5px;
+  }
+  .hamburger .bar{ display:block; height:2px; width:100%; background:var(--ink); border-radius:2px; transition:transform .25s ease, opacity .2s ease; }
+  .hamburger[aria-expanded="true"] .bar:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] .bar:nth-child(2){ opacity:0; }
+  .hamburger[aria-expanded="true"] .bar:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* collapse to hamburger when crowded (seven menu items need ~1000px) */
+  @media (max-width:1000px){
+    .hamburger{ display:flex; }
+    #primaryNav{
+      position:fixed; inset:0;            /* pin to all four edges = fills the screen exactly */
+      width:100%; height:100%; height:100dvh;
+      background:var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      padding:5rem 1.5rem 2rem;
+      opacity:0; visibility:hidden;         /* hidden when closed: invisible + unclickable */
+      transition:opacity .28s ease, visibility .28s ease;
+      z-index:300; overflow-y:auto;         /* above the header so it fully covers the page */
+    }
+    #primaryNav.open{ opacity:1; visibility:visible; transition:opacity .28s ease, visibility 0s; }  /* shown only when the menu is open */
+    #primaryNav .nav-links{
+      flex-direction:column; flex-wrap:nowrap; gap:0; width:100%; max-width:360px; margin:0;
+      align-items:stretch; text-align:center;
+    }
+    #primaryNav .nav-links li{ border-bottom:1px solid var(--line); width:100%; }
+    #primaryNav .nav-links li:first-child{ border-top:1px solid var(--line); }
+    #primaryNav .nav-link{ display:block; width:100%; padding:1.25rem 0; font-size:1.1rem; color:var(--ink); text-align:center; }
+    /* The × close button only exists (and only shows) while the menu is open. */
+    #primaryNav.open .menu-close{ display:flex; }
+  }
+  @media (min-width:1001px){
+    .menu-close{ display:none; }   /* never shown on desktop */
+  }
+  /* Close (×) button that sits in the top-right of the full-screen mobile menu.
+     It's hidden by default and revealed by the rule above only when .open is set,
+     so it can never linger on screen after the menu closes. */
+  .menu-close{
+    display:none; position:fixed; top:1rem; right:1rem;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--line-strong); background:var(--panel); color:var(--ink);
+    cursor:pointer; align-items:center; justify-content:center;
+    font-size:1.6rem; line-height:1; z-index:320;   /* above the menu panel */
+  }
+  .menu-close:hover{ background:var(--sage); }
+
+  /* theme toggle */
+  .theme-toggle{
+    display:inline-flex; align-items:center; gap:.5em;
+    background:var(--toggle-bg); border:1px solid var(--line-strong); border-radius:100px;
+    padding:.3em .35em .3em .8em; cursor:pointer; color:var(--ink-soft); font:inherit; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+  .theme-toggle .track{ width:34px; height:18px; border-radius:100px; background:var(--line-strong); position:relative; transition:background .3s ease; }
+  .theme-toggle .knob{ position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--toggle-knob); transition:transform .3s ease; }
+  [data-theme="dark"] .theme-toggle .knob{ transform:translateX(16px); }
+  .theme-toggle .label-day{ display:inline; }
+  .theme-toggle .label-night{ display:none; }
+  [data-theme="dark"] .theme-toggle .label-day{ display:none; }
+  [data-theme="dark"] .theme-toggle .label-night{ display:inline; }
+
+  /* Phones: drop ", Ph.D." from the bar and tighten it, so the name fits on one line
+     beside the Day/Night switch and menu button. Smaller phones tighten a bit more. */
+  @media (max-width:480px){
+    .brand .name-suffix{ display:none; }
+    .nav-in{ gap:.6rem; padding-left:1.1rem; padding-right:1.1rem; }
+    .brand{ gap:.5rem; }
+    .brand .name{ font-size:.875rem; letter-spacing:.02em; }
+    .nav-right{ gap:.6rem; }
+  }
+  @media (max-width:384px){
+    .nav-in{ gap:.4rem; padding-left:.9rem; padding-right:.9rem; }
+    .brand{ gap:.4rem; }
+    .brand .name{ font-size:.8125rem; }
+    .nav-right{ gap:.4rem; }
+  }
+  @media (max-width:352px){
+    .nav-in{ gap:.3rem; padding-left:.6rem; padding-right:.6rem; }
+    .brand{ gap:.3rem; }
+    .brand .name{ font-size:.75rem; letter-spacing:.01em; }
+    .nav-right{ gap:.3rem; }
+    .theme-toggle{ gap:.35em; padding-left:.6em; letter-spacing:.03em; }
+  }
+
+  /* ---------- HERO: the big name + tagline at the very top ---------- */
+  .hero{ padding-top:5.5rem; padding-bottom:5.5rem; }
+  .hero-in{ text-align:center; }
+  .hero .mark-lg{ width:70px; height:70px; margin:0 auto 1.8rem; border:1px solid var(--line-strong); border-radius:50%; display:grid; place-items:center; font-family:'Cormorant Garamond', serif; font-size:2rem; color:var(--accent-sage); }
+  .hero h1{ font-size:clamp(2.6rem,6vw,4.4rem); line-height:1.06; }
+  .hero p.intro{ margin:2rem auto 0; max-width:52ch; color:var(--ink-soft); }
+  .hero .scrolldown{
+    margin:3rem auto 0; display:flex; flex-direction:column; align-items:center; gap:.5rem;
+    background:none; border:none; cursor:pointer; font:inherit; color:var(--ink-soft);
+  }
+  .hero .scrolldown-label{ font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; }
+  .hero .scrolldown .arrow{ display:grid; place-items:center; color:var(--accent-sage); animation:bob 1.8s ease-in-out infinite; }
+  .hero .scrolldown:hover .arrow{ color:var(--ink); }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(7px); } }
+  @media (prefers-reduced-motion: reduce){ .hero .scrolldown .arrow{ animation:none; } }
+
+
+  /* ---------- ABOUT: portrait photo beside the intro paragraphs ----------
+     The layout switches from one column (phones) to two columns (wider screens)
+     using a media query further down. */
+  /* Alternating section backgrounds: hero(bg) → about(panel) → venture(green) →
+     what I do(bg) → skills(panel) → projects(bg) →
+     contact(panel). Panel sections get thin top/bottom rules to separate them
+     from the bg sections around them. */
+  #about, #skills, #contact{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); transition:background .3s ease; }
+  .about-grid{ display:grid; gap:3rem; grid-template-columns:1fr; }
+  @media (min-width:820px){ .about-grid{ grid-template-columns:.85fr 1.15fr; align-items:center; } }
+  .portrait{ aspect-ratio:4/5; border-radius:3px; overflow:hidden; background:var(--sage); box-shadow:var(--shadow); }
+  .portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block; filter:grayscale(.15); }
+  /* Portrait slides in from the left and fades to place when About scrolls into view.
+     The .in-view class is added by JavaScript via an IntersectionObserver. */
+  .reveal-left{ opacity:0; transform:translateX(-48px); transition:opacity 1.5s ease, transform 1.5s ease; }
+  .reveal-left.in-view{ opacity:1; transform:translateX(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal-left{ opacity:1; transform:none; transition:none; }
+  }
+  .about-body h2{ font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:1.2rem; }
+  .about-body p{ color:var(--ink); margin:0 0 1.1rem; }
+  .about-body p:last-child{ margin-bottom:0; }
+
+  /* ---------- SECTION HEADINGS: the centered "eyebrow + title + intro" block ---------- */
+  .sec-head{ text-align:center; max-width:640px; margin:0 auto 3rem; }
+  .sec-head h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); margin-top:.7rem; }
+  /* A heading that opens a panel is pulled up by its own invisible line spacing, so
+     the space you SEE above the letters matches the space at the panel's bottom. */
+  .sec-head h2:first-child{ margin-top:-.6em; }
+  .about-body h2:first-child{ margin-top:-.6em; }
+  /* One-column layout (phones, small tablets): title first, then the photo, then the text. */
+  @media (max-width:819.98px){
+    .about-grid{ display:flex; flex-direction:column; gap:0; }
+    .about-body{ display:contents; }
+    .about-body h2{ order:-1; text-align:center; }
+    .portrait{ margin-bottom:2rem; }
+    .about-body .about-actions{ margin-top:.9rem; }
+  }
+  .sec-head p{ color:var(--ink-soft); margin-top:.9rem; }
+
+  /* project group subheadings */
+  .group-label{
+    font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-sage);
+    font-weight:500; margin:2.6rem 0 1rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);
+  }
+  .group-label:first-of-type{ margin-top:0; }
+
+  /* ---------- CARD GRIDS: the tappable cards used by Work, Projects, etc. ----------
+     .grid is a responsive grid: 1 column on phones, 2 or 3 on wider screens.
+     Each .card is actually a <button> so it is keyboard-accessible and clickable. */
+  .grid{ display:grid; gap:1.1rem; grid-template-columns:1fr; }
+  @media (min-width:640px){ .grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:940px){ .grid.three{ grid-template-columns:repeat(3,1fr); } }
+  .card{
+    position:relative; text-align:left; width:100%; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:1.6rem 1.5rem; font:inherit; color:var(--ink);
+    display:flex; flex-direction:column; gap:.55rem;
+    overflow:hidden;
+    transition:transform .22s ease, border-color .22s ease, background .3s ease;
+  }
+  .card:hover{ transform:translateY(-3px); border-color:var(--accent-sage); }
+  /* project thumbnail: bleeds to the card's top edges */
+  .card-thumb{ display:block; margin:-1.6rem -1.5rem 1rem; border-bottom:1px solid var(--line); overflow:hidden; }
+  .card-thumb img{ display:block; width:100%; height:180px; object-fit:cover; transition:transform .35s ease; }
+  .card-thumb img.on-black{ object-fit:contain; background:#000; }
+  .card-thumb-type{ height:180px; display:flex; align-items:flex-end; padding:1.2rem 1.5rem; background:var(--blue-wash);
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:2.1rem; line-height:1; color:var(--accent-blue); }
+  .card:hover .card-thumb img{ transform:scale(1.04); }
+  .card .kicker{ font-size:.85rem; color:var(--accent-sage); font-weight:500; }
+  .work-verb{
+    font-family:'Cormorant Garamond', serif; font-size:2.1rem; line-height:1; color:var(--accent-sage);
+    letter-spacing:.01em;
+  }
+  .card h3{ font-family:'Cormorant Garamond', serif; font-size:1.45rem; line-height:1.3; }
+  .card p{ margin:0; color:var(--ink-soft); font-size:.94rem; }
+  /* "Opens" cue on every clickable card: a small expand icon that fills on hover */
+  .more-arrow{ margin-top:auto; align-self:flex-end; flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line-strong); display:grid; place-items:center; color:var(--accent-sage); transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  /* Highlight on hover, or on keyboard focus only (:focus-visible). Plain :focus-within
+     kept the arrow green after a pop-up closed, because closing returns focus to the card. */
+  .card:hover .more-arrow,
+  .card:has(:focus-visible) .more-arrow{ background:var(--accent-sage); border-color:var(--accent-sage); color:var(--panel); }
+  /* Expand icon: while hovered, the two arrows ease apart diagonally and back
+     (switched off for reduced-motion visitors) */
+  .card:hover .more-arrow .ex-out{ animation:expandOut 1.1s ease-in-out infinite; }
+  .card:hover .more-arrow .ex-in{ animation:expandIn 1.1s ease-in-out infinite; }
+  @keyframes expandOut{ 0%, 100%{ transform:translate(0, 0); } 50%{ transform:translate(1.6px, -1.6px); } }
+  @keyframes expandIn{ 0%, 100%{ transform:translate(0, 0); } 50%{ transform:translate(-1.6px, 1.6px); } }
+
+
+  /* ---------- COLLABORATE: the expanding accordion of "who I want to hear from" ---------- */
+  /* collaborate accordion */
+  .accordion{ max-width:760px; margin:0 auto; border-top:1px solid var(--line-strong); }
+  .acc-item{ border-bottom:1px solid var(--line-strong); }
+  .acc-head{
+    width:100%; text-align:left; background:transparent; border:none; cursor:pointer; font:inherit; color:var(--ink);
+    display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem .3rem;
+  }
+  .acc-title{ transition:color .2s ease; }
+  .acc-head:hover .acc-title{ color:var(--accent-sage); }
+  .acc-titles{ display:flex; flex-direction:column; gap:.2rem; }
+  .acc-title{ font-family:'Cormorant Garamond', serif; font-size:1.4rem; line-height:1.2; }
+  .acc-icon{ position:relative; width:18px; height:18px; flex:0 0 auto; }
+  .acc-icon::before, .acc-icon::after{ content:""; position:absolute; background:var(--accent-sage); border-radius:2px; transition:transform .3s ease, opacity .3s ease; }
+  .acc-icon::before{ top:8px; left:0; width:18px; height:2px; }
+  .acc-icon::after{ top:0; left:8px; width:2px; height:18px; }
+  .acc-head[aria-expanded="true"] .acc-icon::after{ transform:scaleY(0); opacity:0; }
+  /* Collapsed panels are a 0fr grid row; JS sets data-open to grow them to 1fr.
+     visibility:hidden keeps links in closed panels out of the Tab order. */
+  .acc-panel{ display:grid; grid-template-rows:0fr; overflow:hidden; visibility:hidden; transition:grid-template-rows .35s ease, visibility .35s; }
+  .acc-panel[data-open]{ grid-template-rows:1fr; visibility:inherit; }
+  .acc-panel-inner{ min-height:0; overflow:hidden; padding:0 .3rem; }
+  .acc-panel-inner > :first-child{ margin-top:.2rem; }
+  .acc-panel-inner > :last-child{ margin-bottom:1.8rem; }
+  .acc-panel-inner > p{ margin:0; color:var(--ink-soft); max-width:60ch; }
+  @media (prefers-reduced-motion: reduce){ .acc-panel{ transition:none; } }
+
+  /* "I want to connect" link inside each partner option — styled like a link,
+     scrolls down to the single contact form when clicked. */
+  .connect-link{
+    display:inline-block; margin-top:1.2rem;
+    background:none; border:none; cursor:pointer; font:inherit;
+    font-size:1rem; color:var(--accent-sage); letter-spacing:.02em;
+    border-bottom:1px solid var(--accent-sage); padding:.2em .1em;
+    transition:opacity .2s ease;
+  }
+  .connect-link:hover{ opacity:.7; }
+
+  /* ---------- CONTACT: the single form + fallback links at the bottom ---------- */
+  #contact{ text-align:center; }
+  #contact h2{ font-size:clamp(1.9rem,3.6vw,2.7rem); }
+  .contact-connect{ margin:2.4rem 0 -.5rem; color:var(--ink-soft); }
+  .contact-connect a{ color:var(--accent-sage); text-decoration:none; border-bottom:1px solid var(--accent-sage); padding-bottom:1px; }
+  .contact-connect a:hover{ opacity:.7; }
+
+  /* contact form */
+  .contact-form{ position:relative; margin:2.4rem auto 0; max-width:520px; text-align:left; display:flex; flex-direction:column; gap:1.1rem; }
+  .contact-form .field{ display:flex; flex-direction:column; gap:.4rem; }
+  .contact-form label{ font-size:.92rem; font-weight:500; color:var(--ink); }
+  .contact-form input, .contact-form textarea{
+    font:inherit; font-size:.95rem; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:6px;
+    padding:.75rem .85rem; width:100%; resize:vertical;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .contact-form input:focus, .contact-form textarea:focus{
+    outline:none; border-color:var(--accent-sage);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-sage) 30%, transparent);
+  }
+  .contact-form input[aria-invalid="true"], .contact-form textarea[aria-invalid="true"]{ border-color:#b3261e; }
+  [data-theme="dark"] .contact-form input[aria-invalid="true"], [data-theme="dark"] .contact-form textarea[aria-invalid="true"]{ border-color:#f2b8b5; }
+  .cf-submit{
+    align-self:flex-start; font:inherit; font-size:.92rem; font-weight:500; letter-spacing:.02em;
+    background:var(--accent-sage); color:var(--panel); border:1px solid var(--accent-sage);
+    padding:.8em 1.8em; border-radius:100px; cursor:pointer; transition:opacity .2s ease, transform .15s ease;
+  }
+  .cf-submit:hover{ opacity:.9; transform:translateY(-1px); }
+  /* Honeypot: pulled off-screen so people never see or tab to it, but bots trip it. */
+  .hp-field{ position:absolute !important; top:0 !important; left:0 !important; width:1px !important; height:1px !important; min-width:0 !important; margin:-1px !important; padding:0 !important; border:0 !important; overflow:hidden; clip-path:inset(50%); white-space:nowrap; opacity:0; }
+  .form-note{ font-size:.88rem; margin:0; min-height:1.2em; color:var(--accent-sage); }
+  .form-note.error{ color:#b3261e; }
+  [data-theme="dark"] .form-note.error{ color:#f2b8b5; }
+
+  footer{ padding:2.4rem 1.6rem; border-top:1px solid var(--line); text-align:center; color:var(--ink-soft); font-size:.85rem; }
+  footer a{ color:var(--ink-soft); }
+  footer a:hover{ color:var(--accent-sage); }
+
+  /* ---------- MODAL: the pop-up window used by cards (Work, Projects, etc.) ----------
+     It is normally hidden. JavaScript adds the class "open" to show it, filling
+     in its title/body from the content{} object in the script below. */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:500; background:var(--overlay); backdrop-filter:blur(3px);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:5vh 1.2rem 2rem; overflow-y:auto;
+    opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease;
+  }
+  .modal-overlay.open{ opacity:1; visibility:visible; transition:opacity .25s ease, visibility 0s; }
+  .modal{
+    background:var(--panel); border:none; border-radius:5px; max-width:640px; width:100%;
+    box-shadow:var(--shadow); padding:2.6rem 2.4rem 2.4rem; position:relative;
+    transform:translateY(14px); transition:transform .25s ease;
+  }
+  .modal-overlay.open .modal{ transform:translateY(0); }
+  .modal .close{ position:absolute; top:1rem; right:1rem; width:36px; height:36px; border-radius:50%; border:1px solid var(--line-strong); background:var(--bg); cursor:pointer; font-size:1.15rem; line-height:1; color:var(--ink-soft); display:grid; place-items:center; }
+  .modal .close:hover{ background:var(--sage); color:var(--ink); }
+  /* Previous / next card: stays at the bottom of the screen while a long pop-up scrolls. */
+  .card-nav{ position:sticky; bottom:-2rem; /* cancels the overlay's own bottom padding */ z-index:2; display:flex; align-items:center; justify-content:center; gap:.8rem;
+    margin:1.6rem -2.4rem -2.4rem; padding:.8rem 2.4rem; background:var(--panel); border-top:1px solid var(--line); border-radius:0 0 5px 5px; }
+  .card-nav[hidden]{ display:none; }
+  .modal .m-kicker{ font-size:.85rem; color:var(--accent-sage); font-weight:500; }
+  .modal h3{ font-family:'Cormorant Garamond', serif; font-size:1.9rem; line-height:1.15; margin:.5rem 0 .3rem; padding-right:2rem; }
+  .modal .m-meta{ font-size:.85rem; color:var(--ink-soft); margin-bottom:1.2rem; }
+  .modal .m-body p{ margin:0 0 1rem; color:var(--ink); font-size:.97rem; }
+  .modal .m-body ul{ margin:0 0 1rem; padding-left:1.15rem; color:var(--ink); }
+  /* Project image gallery: one picture at a time, always the full width of the
+     pop-up and at its natural shape (no cropping, no empty bars around it).
+     Projects with one picture use the same layout, just without the arrows. */
+  .gallery{ margin:0 0 1.2rem; }
+  /* Rows in the "Other projects" lists have .2rem side padding; cancel it so
+     their pictures are exactly as wide as the ones at the top of a pop-up. */
+  .mp-panel-inner .gallery{ margin-left:-.2rem; margin-right:-.2rem; }
+  .g-slide{ display:none; margin:0; }
+  .g-slide.is-active{ display:block; }
+  .g-img{ display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--line); }
+  .g-slide figcaption{ margin-top:.5rem; font-size:.8rem; line-height:1.4; color:var(--ink-soft); }
+  .g-nav{ display:flex; align-items:center; justify-content:flex-end; gap:.7rem; margin-top:.4rem; }
+  .g-count{ font-size:.8rem; letter-spacing:.08em; color:var(--ink-soft); min-width:3.2em; text-align:center; }
+  .g-btn{ width:34px; height:34px; border-radius:50%; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink); cursor:pointer; font-size:1.3rem; line-height:1; display:grid; place-items:center; padding:0 0 3px; }
+  .g-btn:hover{ background:var(--sage); }
+  /* inner accordion inside Other-project modals */
+  .mp-list{ display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .mp-item{ border-bottom:1px solid var(--line); }
+  .mp-head{
+    width:100%; display:flex; align-items:center; gap:.9rem; text-align:left;
+    background:transparent; border:none; cursor:pointer; font:inherit; color:var(--ink);
+    padding:.9rem .2rem;
+  }
+  .mp-thumb{ width:64px; height:48px; object-fit:cover; border-radius:5px; border:1px solid var(--line); flex:0 0 auto; }
+  .mp-titles{ display:flex; flex-direction:column; gap:.15rem; flex:1 1 auto; }
+  .mp-title{ font-family:'Cormorant Garamond', serif; font-size:1.15rem; line-height:1.3; }
+  .mp-title sup, .g-slide figcaption sup{ font-size:.6em; line-height:0; }
+  .mp-meta{ font-size:.75rem; color:var(--ink-soft); }
+  .mp-icon{ position:relative; width:16px; height:16px; flex:0 0 auto; }
+  .mp-icon::before, .mp-icon::after{ content:""; position:absolute; background:var(--accent-sage); border-radius:2px; transition:transform .3s ease, opacity .3s ease; }
+  .mp-icon::before{ top:7px; left:0; width:16px; height:2px; }
+  .mp-icon::after{ top:0; left:7px; width:2px; height:16px; }
+  .mp-head[aria-expanded="true"] .mp-icon::after{ transform:scaleY(0); opacity:0; }
+  .mp-panel{ display:grid; grid-template-rows:0fr; overflow:hidden; visibility:hidden; transition:grid-template-rows .35s ease, visibility .35s; }
+  /* inherit (not visible): an open item must still hide along with the closed pop-up,
+     or its invisible pictures keep blocking clicks and hover on the cards beneath. */
+  .mp-panel[data-open]{ grid-template-rows:1fr; visibility:inherit; }
+  .mp-panel-inner{ min-height:0; overflow:hidden; padding:0 .2rem; color:var(--ink); font-size:.94rem; }
+  .mp-panel-inner > :first-child{ margin-top:.2rem; }
+  .mp-panel-inner > :last-child{ margin-bottom:1.1rem; }
+  .mp-panel-inner p{ margin:0 0 .8rem; }
+  .mp-panel-inner p:last-child{ margin-bottom:1.1rem; }
+  @media (prefers-reduced-motion: reduce){ .mp-panel{ transition:none; } }
+  .modal .m-body li{ margin-bottom:.5rem; font-size:.95rem; }
+  /* Podcast audio player at the bottom of a pop-up */
+  .m-audio{ margin:1.6rem 0 0; padding-top:1.2rem; border-top:1px solid var(--line); }
+  .m-audio figcaption{ margin-bottom:.6rem; font-size:.92rem; font-weight:500; color:var(--ink); }
+  .m-audio audio{ display:block; width:100%; }
+  /* "Read transcript": a native expand/collapse (works with keyboard and screen readers) */
+  .m-transcript{ margin-top:1rem; }
+  .m-transcript summary{ cursor:pointer; font-size:.92rem; font-weight:500; color:var(--accent-sage); }
+  .m-transcript summary:hover{ color:var(--ink); }
+  .m-transcript[open] summary{ margin-bottom:.8rem; }
+  .m-transcript p{ font-size:.95rem; }
+  .modal .m-link{ display:inline-block; margin-top:.3rem; font-size:.82rem; letter-spacing:.05em; }
+
+  /* ==========================================================================
+     NEW COMPONENTS (What I do cards, Skills browser,
+     buttons, current-section menu underline)
+     ========================================================================== */
+  .nav-link[aria-current="true"]{ color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent-sage); text-decoration-thickness:2px; text-underline-offset:6px; }
+  .btn{ font:inherit; font-size:.92rem; font-weight:500; letter-spacing:.02em; padding:.85em 1.7em; border-radius:100px; cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease, filter .2s ease, transform .15s ease; }
+  .about-actions{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:2rem; }
+  /* About buttons: three shades of one green, darkest first. Hover darkens each a little. */
+  .btn-g1{ background:var(--green-1); color:var(--green-1-ink); border:1px solid var(--green-1); }
+  .btn-g2{ background:var(--green-2); color:var(--green-2-ink); border:1px solid var(--green-1); }
+  .btn-g3{ background:var(--green-3); color:var(--green-3-ink); border:1px solid var(--green-1); }
+  .btn-g1:hover, .btn-g2:hover, .btn-g3:hover{ filter:brightness(.92); transform:translateY(-1px); }
+  .btn-g1:hover{ color:var(--green-1-ink); } .btn-g2:hover{ color:var(--green-2-ink); } .btn-g3:hover{ color:var(--green-3-ink); }
+  .btn-icon{ display:inline-flex; align-items:center; gap:.55em; text-decoration:none; }
+  /* What I do: four cards (two across on tablets, four across on wide screens) */
+  .grid.grid-four{grid-template-columns:1fr; }
+  @media (min-width:640px){ .grid.grid-four{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:1000px){ .grid.grid-four{ grid-template-columns:repeat(4,1fr); } }
+  .offer-card .work-verb{ font-size:1.9rem;}
+  .offer-card h3{ font-size:1.25rem; }
+
+
+  /* Skills panel and skill pills */
+  .skills-block{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1.5rem; }
+  @media (min-width:700px){ .skills-block{ padding:2.4rem; } }
+  .skill-groups{ display:grid; gap:1.8rem 2.4rem; }
+  @media (min-width:700px){ .skill-groups{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:1000px){ .skill-groups{ grid-template-columns:repeat(3,1fr); } }
+  .skill-group h3{ margin:0 0 .7rem; font-size:1.15rem; font-weight:600; color:var(--ink); }
+  /* Interactive browser (only when JavaScript is running; otherwise every group shows). */
+  .skills-tabs, .skills-nav{ display:none; }
+  .skills-js .skills-tabs{ display:flex; gap:.5rem; overflow-x:auto; scrollbar-width:none; padding:.2rem .1rem .6rem; margin:0 0 1.4rem; }
+  .skills-js .skills-tabs::-webkit-scrollbar{ display:none; }
+  /* Phones: one swipeable row, faded at the right edge to hint there is more */
+  @media (max-width:699px){ .skills-js .skills-tabs:not(.at-end){ -webkit-mask-image:linear-gradient(to right, #000 82%, transparent); mask-image:linear-gradient(to right, #000 82%, transparent); } }
+  /* Wider screens: every category visible at once, wrapping onto a second row */
+  @media (min-width:700px){ .skills-js .skills-tabs{ flex-wrap:wrap; overflow:visible; } }
+  .skills-tab{ flex:0 0 auto; display:inline-flex; align-items:center; gap:.5em; font:inherit; font-size:.92rem; font-weight:500; padding:.55em 1.05em; border-radius:100px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink); cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  .skills-tab:hover{ border-color:var(--accent-sage); }
+  .skills-tab .n{ font-size:.75rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+  .skills-tab[aria-selected="true"]{ background:var(--accent-sage); border-color:var(--accent-sage); color:var(--panel); }
+  .skills-tab[aria-selected="true"] .n{ color:var(--panel); opacity:.8; }
+  .skills-js .skill-groups{ display:block; min-height:13rem; }
+  .skills-js .skill-group h3{ font-family:'Cormorant Garamond', Georgia, serif; font-size:clamp(1.5rem,2.6vw,1.9rem); font-weight:500; color:var(--accent-sage); margin-bottom:.9rem; }
+  .skills-js .skill-group .pills li{ font-size:.95rem; padding:.5em 1em; }
+  .skills-block .pills li, .skills-tab{ background:var(--bg); }
+  .skills-js .skills-nav{ display:flex; align-items:center; gap:.8rem; margin-top:1.4rem; }
+  .skills-count{ font-size:.85rem; color:var(--ink-soft); font-variant-numeric:tabular-nums; min-width:3.2em; text-align:center; }
+  .skill-group.enter{ animation:skillIn .35s cubic-bezier(.2,.7,.2,1) both; }
+  .skill-group.enter .pills li{ animation:pillIn .35s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i, 0) * 22ms); }
+  @keyframes skillIn{ from{ opacity:0; transform:translateX(var(--from, 14px)); } to{ opacity:1; transform:none; } }
+  @keyframes pillIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .pills{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
+  .pills li{ font-size:.86rem; line-height:1.3; padding:.4em .85em; border-radius:2px; border:1px solid var(--line-strong); color:var(--ink); background:var(--panel); }
+
+  /* Each card's title is a real heading whose button stretches over the whole card,
+     so the card stays clickable while screen readers hear a short label. */
+  .card-btn{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:inherit; cursor:pointer; }
+  .card-btn::after{ content:""; position:absolute; inset:0; }
+  /* Surfaces on this page's section backgrounds */
+  #work .card{ background:var(--panel); }
+  .skills-block{ background:var(--bg); }
+  .skills-block .pills li, .skills-tab{ background:var(--panel); }
+
+  /* ---------- VENTURE: a soft blue band, same type as the rest of the page ---------- */
+  #venture{ background:var(--venture-bg); color:var(--venture-soft); overflow:hidden; transition:background .3s ease; }
+  .contact-head{ margin:3.5rem 0 0; font-family:'Cormorant Garamond', Georgia, serif; font-size:clamp(1.7rem,3vw,2.2rem); font-weight:500; line-height:1.3; color:var(--ink); }
+  .contact-intro{ margin-top:.6rem; color:var(--ink-soft); }
+  .venture h2{ color:var(--venture-ink); }
+  /* Phones: the company name scales with the screen so it stays on one line. */
+  @media (max-width:480px){ .venture .sec-head h2{ font-size:clamp(1.4rem,7.4vw,1.9rem); white-space:nowrap; } }
+  .venture [data-typed].typing::after, .venture [data-typed].done-caret::after{ color:var(--venture-accent); }
+  .venture .sec-head{ margin-bottom:0; }
+  .venture .sec-head p{ color:var(--venture-soft); }
+  .venture .sec-head .venture-tagline{ margin-top:1rem; font-size:1.2rem; font-weight:500; color:var(--venture-ink); }
+  .venture .venture-mission{ margin-top:1rem; }
+  .venture .btn{ margin-top:2rem; text-decoration:none; }
+  .venture .venture-btn{ background:var(--venture-accent); color:var(--venture-btn-ink); border:1px solid var(--venture-accent); }
+  .venture .venture-btn{ display:inline-flex; align-items:center; transform:none;}
+  .venture .venture-btn:hover{ filter:brightness(1.15); color:var(--venture-btn-ink); transform:translateY(-3px); }
+  .venture a:focus-visible{ outline-color:var(--venture-ink); }
+  /* Four round photos, a staggered pair on each side of the text. They only appear
+     when the screen is wide enough for that layout; on anything narrower they are
+     hidden and the text stands alone. They fade in the first time the section
+     scrolls into view and then stay (JS adds .pics-hidden, then .pics-shown). */
+  .venture-side{ display:none; }
+  .venture-pic{ width:168px; aspect-ratio:1; border-radius:50%; overflow:hidden; margin:0;
+    border:3px solid var(--panel); box-shadow:var(--shadow); background:var(--sage); }
+  .venture-pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+  @media (min-width:1120px){
+    .venture-layout{ display:grid; justify-items:center; grid-template-columns:1fr minmax(0,600px) 1fr; align-items:center; gap:2.5rem; }
+    .venture-side{ display:flex; flex-direction:column; gap:1.6rem; }
+    .venture-side.left .venture-pic:nth-child(2), .venture-side.right .venture-pic:nth-child(1){ transform:translateX(-28px); }
+    .venture-side.left .venture-pic:nth-child(1), .venture-side.right .venture-pic:nth-child(2){ transform:translateX(28px); }
+  }
+  .pics-hidden .venture-pic{ opacity:0; }
+  .pics-shown .venture-pic{ opacity:1; transition:opacity 1.1s ease; }
+  .pics-shown .venture-pic:nth-of-type(2){ transition-delay:.2s; }
+  .pics-shown .venture-side.right .venture-pic:nth-of-type(1){ transition-delay:.4s; }
+  .pics-shown .venture-side.right .venture-pic:nth-of-type(2){ transition-delay:.6s; }
+
+</style>
+<!-- Google Analytics (only runs on the live site, so local previews are not counted) -->
+<script>
+if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-DT8XM1FSG5';
+  document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-DT8XM1FSG5');
+}
+</script>
+</head>
+<body>
+<!-- ===========================================================================
+     CONTENT STARTS HERE. This is everything the visitor actually sees.
+     =========================================================================== -->
+<button class="skip-link" id="skipLink" type="button">Skip to main content</button>
+
+<!-- ===== TOP NAVIGATION BAR =====
+     Contains: the "B" logo/name (scrolls back to top), the section links,
+     the Day/Night theme switch, and the hamburger button (phones only).
+     The links are <button>s (not <a href="#...">) on purpose: buttons cannot
+     accidentally change the page URL, which avoids a scrolling bug inside
+     embedded preview frames. Each carries data-jump="sectionId"; the script at
+     the bottom reads that and smoothly scrolls to the matching section. -->
+<header class="nav">
+  <div class="nav-in">
+    <button class="brand" id="toTop" aria-label="Back to top">
+      <span class="mark" aria-hidden="true">B</span>
+      <span class="name">Bettina K. Arkhurst<span class="name-suffix">, Ph.D.</span></span>
+    </button>
+    <div class="nav-right">
+      <nav id="primaryNav" aria-label="Sections">
+        <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">&times;</button>
+        <ul class="nav-links">
+          <li><button type="button" class="nav-link" data-jump="about">About</button></li>
+          <li><button type="button" class="nav-link" data-jump="venture">Venture</button></li>
+          <li><button type="button" class="nav-link" data-jump="work">What I do</button></li>
+          <li><button type="button" class="nav-link" data-jump="skills">Skills</button></li>
+          <li><button type="button" class="nav-link" data-jump="projects">Projects</button></li>
+          <li><button type="button" class="nav-link" data-jump="contact">Contact</button></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Night mode">
+        <span class="label-day">Day</span>
+        <span class="label-night">Night</span>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main id="main">
+
+  <!-- ======================================================================
+       SECTION: HERO  (menu link: data-jump="top")
+       First thing visitors see. The tagline types itself out on load.
+       ====================================================================== -->
+  <section id="top" class="hero">
+    <div class="wrap hero-in">
+      <div class="mark-lg" aria-hidden="true">B</div>
+      <h1 class="display">Bettina K. Arkhurst, Ph.D.</h1>
+      <i><h2 class="display" data-typed>Engineer. Researcher. Founder.</h2></i>
+      <p class="intro">I work with organizations to build socially responsible technologies and create tools that help communities pursue the built environments they want.</p>
+      <button class="scrolldown" data-jump="about" aria-label="Explore — scroll to about">
+        <span class="scrolldown-label">Explore</span>
+        <span class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 10 12 16 18 10"></polyline>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: ABOUT  (menu link: data-jump="about")
+       Portrait, short biography, topic chips, and the three buttons.
+       ====================================================================== -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="portrait reveal-left">
+        <img src="graphics/Bettina%20Headshot-web.jpg" width="960" height="1200" alt="Portrait of Bettina K. Arkhurst smiling in front of a brick wall" />
+      </div>
+      <div class="about-body">
+        <h2 class="display" data-typed>A bit about me</h2>
+        <h3><strong>Clean energy · Responsible design · Resilient infrastructure</strong></h3>
+        <p></p>
+        <p>I'm a founder, engineer, and former management consultant based in Atlanta, GA. I earned my M.S. & Ph.D. in mechanical engineering, with a minor in public policy, from Georgia Tech. I got my B.S. in mechanical engineering, with a humanities concentration in Chinese, from MIT.</p>
+        <p>My work sits at the intersection of energy, design, and equity. I've worked on a wide range of projects - everything from designing high-temperature metrology probes for concentrating solar power systems to creating frameworks that help engineers weigh the justice implications of their technologies. 
+          Most recently, I worked as a consultant at BCG, primarily assisting large energy utilities and travel & tourism clients.</p>
+        <p>Now, I am a co-founder of Seraphire Technologies, Inc. - a public benefit corporation that creates civic technology to help communities envision the built environment they want and get the resources to bring those visions to life.</p>
+        <div class="about-actions">
+          <button type="button" class="btn btn-g1" data-jump="contact">Work with me</button>
+          <button type="button" class="btn btn-g2" data-jump="venture">My venture</button>
+          <a class="btn btn-g3 btn-icon" href="Bettina_Arkhurst_CV.pdf" target="_blank" rel="noopener noreferrer"download>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 20h14"></path>
+            </svg>
+            Download my CV (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ======================================================================
+       SECTION: MY VENTURE  (menu link: data-jump="venture")
+       Seraphire Technologies: tagline, mission, link, and four round photos.
+       ====================================================================== -->
+  <section id="venture" class="venture">
+    <div class="wrap venture-layout">
+      <div class="venture-side left" aria-hidden="true">
+        <figure class="venture-pic"><img src="graphics/web/venture-arctic.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <figure class="venture-pic"><img src="graphics/web/venture-renewables.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="sec-head">
+        <h2 class="display" data-typed>Seraphire Technologies, Inc.</h2>
+        <p class="venture-tagline">Deploying technologies communities want, by design.</p>
+        <p class="venture-mission">Seraphire Technologies, Inc. is a civic tech company that aligns communities and capital to build technology and infrastructure people want, giving residents a real voice in the process and giving developers, funders, and technologists a clearer, lower-risk path to deployment.</p>
+        <a class="btn venture-btn" href="https://seraphire.tech" target="_blank" rel="noopener">Visit seraphire.tech<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <div class="venture-side right" aria-hidden="true">
+        <figure class="venture-pic"><img src="graphics/web/venture-city.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+        <figure class="venture-pic"><img src="graphics/web/venture-community.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: WHAT I DO  (menu link: data-jump="work")
+       Four cards; each opens a pop-up (its text is in the templates at the end of this section).
+       ====================================================================== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display" data-typed>What I do</h2>
+        <p>Four ways I partner with people and organizations. <br>Select any card to read more.</br></p>
+      </div>
+      <div class="grid grid-four">
+        <article class="card offer-card">
+          <span class="work-verb">Build</span>
+          <h3><button type="button" class="card-btn" data-modal="w1">Socially responsible technology</button></h3>
+          <p>Collaborating with people and organizations to design technologies for everyone.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card offer-card">
+          <span class="work-verb">Develop</span>
+          <h3><button type="button" class="card-btn" data-modal="w2">Tools &amp; analyses for frontline communities</button></h3>
+          <p>Developing tools, frameworks, and analyses that support communities.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card offer-card">
+          <span class="work-verb">Convene</span>
+          <h3><button type="button" class="card-btn" data-modal="w3">Communities of practice</button></h3>
+          <p>Growing groups of practitioners around community-centered technology and policy.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card offer-card">
+          <span class="work-verb">Advise</span>
+          <h3><button type="button" class="card-btn" data-modal="w4">Leveraging strategy, assets, and opportunities</button></h3>
+          <p>Helping partners plan for, and pursue, the future they hope for.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+      </div>
+
+      <!-- POP-UP TEXT for the "What I do" cards above. Each <template> is one pop-up; its id
+           (popup-KEY) matches the card's data-modal="KEY". Edit the words, links and
+           image paths here like normal HTML. data-title / data-meta / data-kicker
+           are the pop-up's heading, the small line under it, and the small label
+           above it (leave one out to hide it). -->
+      <template id="popup-w1" data-kicker="Build" data-title="Socially responsible technology">
+        <p>I help individuals and organizations co-design and deploy technologies (e.g., energy systems, digital tools, demonstration projects) in a way that builds bridges and partnerships with local communities. 
+          My training in human-centered and value-sensitive design equips me with a systems-level point of view to help pinpoint inequities in technical systems upstream of implementation.</p>
+        <p>In practice, that means decisions get made <em>with</em> communities, not just for them, and grappling with the real consequences of technical choices before critical decisions are locked in.</p>
+      </template>
+      <template id="popup-w2" data-kicker="Develop" data-title="Tools &amp; analyses for frontline communities">
+        <p> Climate risks are mounting. The grid is undergoing its biggest shift since the Industrial Revolution. Data centers face unprecedented pushback despite growing demand, and communities are calling for greater accountability and say, but 
+          our current system is falling short. </p>
+        <p>I work at the intersection of infrastructure, technology design, and community voice to help communities and companies bridge these gaps. </p>
+        <p>I develop original tools, methods, and analyses that help communities align on collective visions while advocating for the resources they need to thrive in the face of both climate change and changes to their built environment.</p>
+      </template>
+      <template id="popup-w3" data-kicker="Convene" data-title="Communities of practice">
+        <p>It feels like our technological future is being determined by a few powerful actors, but this does not have to be the case nor should it be. I want to grow communities of practice that bring together researchers, policymakers, funders, and 
+          community and business leaders to tackle some of the most pressing technological challenges we face. In the past, this has looked like regular virtual meetings that turned into papers, workshops, and project collaborations.</p> 
+          <p> Now, as we face accelerating technological threats, I aim to create spaces where these diverse voices can come together to shape a more inclusive and equitable technological future, with the tools they need.</p>
+      </template>
+      <template id="popup-w4" data-kicker="Advise" data-title="Strategy for energy &amp; infrastructure">
+        <p>I work alongside local governments, communities, and businesses across the full arc of a project. I provide tools for reimagining built environments, project risk assessments, and translating community priorities into technical deliverables.</p>
+        <p>In the past, I've brought engineering rigor into strategy for utilities, non-profits, and government, helping teams plan, acquire resources, and get the insights needed for critical decisions. </p>
+      </template>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: SKILLS  (menu link: data-jump="skills")
+       One category at a time (tabs, arrows, arrow keys, or swipe). Tab button
+       st-N goes with panel sp-N; the number on each tab counts its pills itself.
+       ====================================================================== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display" data-typed>What I bring</h2>
+        <p>Pick a category to explore, or use the arrows to browse.</p>
+      </div>
+        <div class="skills-block">
+          <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+            <button type="button" class="skills-tab" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" tabindex="0">Engineering &amp; design <span class="n" aria-hidden="true">13</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">Climate &amp; energy <span class="n" aria-hidden="true">7</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">AI &amp; automation <span class="n" aria-hidden="true">11</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1">Research &amp; analysis <span class="n" aria-hidden="true">9</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1">Strategy &amp; business <span class="n" aria-hidden="true">13</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-6" aria-controls="sp-6" aria-selected="false" tabindex="-1">Data &amp; software <span class="n" aria-hidden="true">8</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-7" aria-controls="sp-7" aria-selected="false" tabindex="-1">Communication &amp; teaching <span class="n" aria-hidden="true">10</span></button>
+            <button type="button" class="skills-tab" role="tab" id="st-8" aria-controls="sp-8" aria-selected="false" tabindex="-1">Languages <span class="n" aria-hidden="true">4</span></button>
+          </div>
+          <div class="skill-groups">
+            <div class="skill-group" role="tabpanel" id="sp-1" aria-labelledby="st-1" tabindex="0">
+              <h3>Engineering &amp; design</h3>
+              <ul class="pills">
+                <li>Engineering design</li>
+                <li>Product development</li>
+                <li>Machining (e.g., mill, lathe, waterjet)</li>
+                <li>3D printing</li>
+                <li>CAD</li>
+                <li>Fluid dynamics</li>
+                <li>Thermodynamics</li>
+                <li>Human-centered &amp; value-sensitive design</li>
+                <li>Requirements engineering</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-2" aria-labelledby="st-2" tabindex="0">
+              <h3>Climate &amp; energy</h3>
+              <ul class="pills">
+                <li>Energy justice operationalization</li>
+                <li>Renewable energy analysis</li>
+                <li>Climate change mitigation strategies</li>
+                <li>Climate change adaptation strategies</li>
+                <li>Climate policy analysis</li>
+                <li>Sustainability</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-3" aria-labelledby="st-3" tabindex="0">
+              <h3>AI &amp; automation</h3>
+              <ul class="pills">
+                <li>Use-case identification</li>
+                <li>AI workflow configuration</li>
+                <li>AI automation</li>
+                <li>Responsible AI methodologies</li>
+                <li>Output quality assurance</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-4" aria-labelledby="st-4" tabindex="0">
+              <h3>Research &amp; analysis</h3>
+              <ul class="pills">
+                <li>Quantitative research design</li>
+                <li>Qualitative research design</li>
+                <li>Scholarly research &amp; publishing</li>
+                <li>Data analysis</li>
+                <li>Machine learning</li>
+                <li>Systems thinking</li>
+                <li>Cleanroom fabrication (sputtering, evaporation, ALD)</li>
+                <li>Characterization (profilometry, SEM with EDS/EDX)</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-5" aria-labelledby="st-5" tabindex="0">
+              <h3>Strategy &amp; business</h3>
+              <ul class="pills">
+                <li>Business strategy</li>
+                <li>Strategic partnerships</li>
+                <li>Grant writing</li>
+                <li>Program &amp; project management</li>
+                <li>Team leadership</li>
+                <li>Workforce development</li>
+                <li>Community engagement</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-6" aria-labelledby="st-6" tabindex="0">
+              <h3>Data &amp; software</h3>
+              <ul class="pills">
+                <li>Python</li>
+                <li>MATLAB</li>
+                <li>R</li>
+                <li>Excel</li>
+                <li>Tableau</li>
+                <li>Power Automate</li>
+                <li>HTML/CSS</li>
+                <li>SOLIDWORKS</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-7" aria-labelledby="st-7" tabindex="0">
+              <h3>Communication &amp; teaching</h3>
+              <ul class="pills">
+                <li>Public speaking</li>
+                <li>Workshop facilitation</li>
+                <li>Conference &amp; invited talks</li>
+                <li>University co-instructor</li>
+                <li>Mentorship</li>
+              </ul>
+            </div>
+            <div class="skill-group" role="tabpanel" id="sp-8" aria-labelledby="st-8" tabindex="0">
+              <h3>Languages</h3>
+              <ul class="pills">
+                <li>Twi</li>
+                <li>Fanti</li>
+                <li>Spanish</li>
+                <li>Mandarin</li>
+              </ul>
+            </div>
+          </div>
+          <div class="skills-nav">
+            <button type="button" class="g-btn skills-prev" aria-label="Previous skill category">&lsaquo;</button>
+            <span class="skills-count" aria-live="polite">1 / 8</span>
+            <button type="button" class="g-btn skills-next" aria-label="Next skill category">&rsaquo;</button>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION: PROJECTS  (menu link: data-jump="projects")
+       Two groups (Technical, Passion), each with two feature cards plus an "Other
+       ... projects" card. Pop-up text is in the templates at the end of this section.
+       ====================================================================== -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display" data-typed>Selected projects</h2>
+        <p>A mix of technical and community-focused work from graduate school and before. Select any project to read more.</p>
+      </div>
+
+      <p class="group-label">Technical projects</p>
+      <div class="grid three">
+        <article class="card">
+          <span class="card-thumb"><img src="graphics/cards/earthglow.jpg" alt="" loading="lazy"></span>
+          <span class="kicker">Renewable energy</span>
+          <h3><button type="button" class="card-btn" data-modal="p1">Equitable Energy Technologies Research</button></h3>
+          <p>Research on designing and deploying more equitable energy systems from the earliest stages of development.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card">
+          <span class="card-thumb"><img src="graphics/cards/embosight-images.jpg" alt="" loading="lazy"></span>
+          <span class="kicker">Accessibility</span>
+          <h3><button type="button" class="card-btn" data-modal="p3">EmboSight Tactile Display</button></h3>
+          <p>A vibration-actuated pin display letting people with visual impairments interact with on-screen images.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card">
+          <span class="card-thumb"><img src="graphics/cards/yoyoassembly.jpg" alt="" loading="lazy"></span>
+          <span class="kicker">6 projects</span>
+          <h3><button type="button" class="card-btn" data-modal="other_tech">Other technical projects</button></h3>
+          <p>Probe design, composting, water filtration, robotics, and more from graduate and undergraduate work.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+      </div>
+
+      <p class="group-label">Passion projects</p>
+      <div class="grid three">
+        <article class="card">
+          <span class="card-thumb"><img class="on-black" src="graphics/cards/BITL%20Icon.jpg" alt="" loading="lazy"></span>
+          <span class="kicker">Science communication</span>
+          <h3><button type="button" class="card-btn" data-modal="p7">Before It's Too Late Podcast</button></h3>
+          <p>A podcast exploring the ethical questions and conversations around emerging science and technology.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card">
+          <span class="card-thumb card-thumb-type" aria-hidden="true">Thoughts &amp; ideas</span>
+          <span class="kicker">Writing</span>
+          <h3><button type="button" class="card-btn" data-modal="blog">On the Blog</button></h3>
+          <p>A series of my thoughts on a range of topics - some personal and some professional.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+        <article class="card">
+          <span class="card-thumb"><img src="graphics/cards/star-closing-ceremony.jpg" alt="" loading="lazy"></span>
+          <span class="kicker">8 projects</span>
+          <h3><button type="button" class="card-btn" data-modal="other_passion">Other passion projects</button></h3>
+          <p>Engineering equity, policy, mental health, food access, and more.</p>
+          <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
+        </article>
+      </div>
+
+      <!-- POP-UP TEXT -->
+      <template id="popup-p1" data-title="Equitable Energy Technologies Research" data-meta="Georgia Tech · NREL / NLR">
+        <div class='gallery'>
+          <figure class='g-slide is-active'>
+            <img class='g-img' src='graphics/web/earthglow.jpg' alt='Earth at night' width='1100' height='1100' loading='lazy'>
+            <figcaption>Photo by <a href='https://unsplash.com/@nasa' target='_blank' rel='noopener'>NASA</a> on <a href='https://unsplash.com/photos/photo-of-outer-space-Q1p7bh3SHj8' target='_blank' rel='noopener'>Unsplash</a>.</figcaption>
+          </figure>
+        </div>
+        <p>The climate crisis presents a unique opportunity to reshape our energy system in a way that benefits historically vulnerable and marginalized communities. Yet, energy researchers and engineers developing technologies for climate mitigation generally lack the tools to prioritize these communities and pursue more just outcomes in their work. 
+          My Ph.D. research aimed to answer two questions: (i) How can a framework be developed to allow engineers to consider energy justice principles in their renewable or clean energy design process? (ii) How can such a framework be implemented? </p>
+        <p>Rather than treating energy inequity only at the policy level, this work started further upstream, from the viewpoint of early-stage research and engineering design.
+        This work led to the Justice-Embedded Requirements Engineering (JERE) Process and Justice Underpinning Science &amp; Technology Research (JUST-R) framework, among other outputs that can be used in fields such as energy, infrastructure, tech design, and beyond.</p>
+        
+        <h4 style='font-family:Cormorant Garamond,serif;font-size:1.3rem;margin:1.8rem 0 .2rem;'>Research &amp; frameworks</h4>
+        <p style='color:var(--ink-soft);font-size:.9rem;margin:0 0 1rem;'>Peer-reviewed work and public tools. Click any to expand. Full record on 
+          <a class='m-link' href='https://scholar.google.com/citations?user=q154Af4AAAAJ&hl=en&oi=ao' target='_blank' rel='noopener'>Google Scholar</a> and 
+          <a class='m-link' href='https://orcid.org/0000-0001-6830-8317' target='_blank' rel='noopener'>ORCID</a>.</p>
+        <div class='mp-list'>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r1'><span class='mp-titles'><span class='mp-title'>Incorporating energy justice throughout clean-energy R&amp;D<sup>5</sup></span><span class='mp-meta'>Journal Article</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='p1r1' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/energy-justice-rd.jpg' alt='Diagram showing that opportunities to incorporate justice are greatest at the earliest stages of R&amp;D5, from research through disposal' width='1100' height='553' loading='lazy'>
+                    <figcaption>Opportunities for justice across the stages of R&amp;D<sup>5</sup>. Figure 1 from R&amp;D<sup>5</sup> paper in <em>Cell Reports Sustainability</em> (2024).</figcaption>
+                  </figure>
+                </div>
+                <p>In this review, we discuss failures resulting from equity-myopic approaches to clean-energy research, development, demonstration, deployment, dispatch, and disposal (R&amp;D<sup>5</sup>) 
+                  and explore opportunities, tools, and frameworks energy practitioners could employ to incorporate justice into their work.
+                  We find that opportunities to incorporate energy justice are greatest at the earliest stages of the R&amp;D<sup>5</sup> continuum. 
+                <br> <a class='m-link' href='https://www.sciencedirect.com/science/article/pii/S2949790624000041' target='_blank' rel='noopener'>Read in Cell Reports Sustainability →</a></p>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r2'><span class='mp-titles'><span class='mp-title'>JUST-R Metrics Framework</span><span class='mp-meta'>Public Tool · Process</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='p1r2' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/just-r-figure1.jpg' alt='The JUST-R Metrics Framework: Plan and Assess, Implement, and Track' width='825' height='306' loading='lazy'>
+                    <figcaption>The JUST-R Metrics Framework. Image: NLR.</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/just-r-figure2.jpg' alt='The JUST-R offline tool: a PDF guide and Excel tool covering five metric categories' width='825' height='238' loading='lazy'>
+                    <figcaption>The JUST-R offline tool and its metric categories. Image: NLR.</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 2</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>A free offline tool consisting of an Excel workbook and PDF guide that walks researchers and engineers through the social, economic, and environmental justice implications of their early-stage R&amp;D. 
+                  Based on the Justice Underpinning Science &amp; Technology Research (JUST-R) framework. </p>
+                <a class='m-link' href='https://www.nlr.gov/analysis/just-r' target='_blank' rel='noopener'>View offline tool on NLR.gov →</a>
+                <br><a class='m-link' href='https://www.sciencedirect.com/science/article/pii/S2542435123000387' target='_blank' rel='noopener'>Read original JUST-R paper in Joule →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r3'><span class='mp-titles'><span class='mp-title'>Justice-Embedded Requirements Engineering (JERE)</span><span class='mp-meta'>Tool · Process</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='p1r3' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/jere-process.jpg' alt='The JERE process: seven stages from gap identification to finalized requirements, grouped into three phases, iterating across phases and stages as needed' width='1100' height='620' loading='lazy'>
+                    <figcaption>The seven stages and three phases of the JERE process. Figure from the paper, <em>Journal of Mechanical Design</em> (ASME).</figcaption>
+                  </figure>
+                </div>
+                <p>A process for incorporating energy justice principles into the earliest stages of the technology design process, so that potential impacts on historically marginalized or climate-vulnerable communities are considered before critical mistakes are made and costly fixes are needed.</p>
+                <a class='m-link' href='https://asmedigitalcollection.asme.org/mechanicaldesign/article/148/9/091401/1230462/Justice-Embedded-Requirements-Engineering-for' target='_blank' rel='noopener'>Read the paper in JMD →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r4'><span class='mp-titles'><span class='mp-title'>Communities Reimagining Energy (CoRE)</span><span class='mp-meta'>Initiative</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='p1r4' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/core-flowers.jpg' alt='A community garden with marigolds and raised beds in front of new housing' width='1100' height='734' loading='lazy'>
+                    <figcaption>Photo by <a href='https://unsplash.com/@sradams57' target='_blank' rel='noopener'>Steve Adams</a> on <a href='https://unsplash.com/photos/yellow-flowers-on-the-garden-bY_q4VodUc0' target='_blank' rel='noopener'>Unsplash</a>.</figcaption>
+                  </figure>
+                </div>
+                <p> I held roles as the Principal Investigator (PI) and research staff for a $750K philanthropically funded effort at the National Renewable Energy Laboratory (NREL) to develop a new Communities Reimagining Energy (CoRE) initiative for 
+                  researching local and systems-level just energy transition efforts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      <template id="popup-p3" data-title="EmboSight Tactile Display" data-meta="Class Project · Designing Open Engineering Systems">
+        <div class='gallery'>
+          <figure class='g-slide is-active'>
+            <img class='g-img' src='graphics/web/embosight-images.jpg' alt='CAD renderings of the tactile display system' width='1100' height='877' loading='lazy'>
+            <figcaption>CAD renderings of the tactile display system</figcaption>
+          </figure>
+          <figure class='g-slide'>
+            <img class='g-img' src='graphics/web/embosight-actuation-subsystem.jpg' alt='The actuation subsystem' width='974' height='577' loading='lazy'>
+            <figcaption>The actuation subsystem</figcaption>
+          </figure>
+          <div class='g-nav'>
+            <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+            <span class='g-count' aria-live='polite'>1 / 2</span>
+            <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+          </div>
+        </div>
+        <p>As we rely more on flat and visual interfaces (e.g., phones, tablets, stovetops, and anything else with a screen interface), vital visual information is often inaccessible to people who are blind or visually impaired.</p>
+        <p>A classmate and I designed a tactile interface using a vibration-based motor-screw matrix to actuate a grid of over 700 pins, letting users feel raised representations of on-screen images. 
+          Our design was inspired by master's thesis work out of <a href="https://dspace.mit.edu/entities/publication/f277df8f-36a6-448a-a359-9ffe1a22beff" target="_blank" rel="noopener noreferrer">MIT's Media Lab</a>.
+          We tested static models with users to determine optimal pin spacing and dimensions. 
+          The device is designed to raise the pins by about 3-4 mm, creating distinct “raised” and “lowered” binary positions. 
+          </p>
+      </template>
+      <template id="popup-other_tech" data-title="Other technical projects" data-meta="Graduate &amp; undergraduate engineering work">
+        <div class='mp-list'>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt0'><img class='mp-thumb' src='graphics/thumbs/electrothermalicon.png' alt=''><span class='mp-titles'><span class='mp-title'>High-Temperature Electrothermal Probe</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt0' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/probe_iteration.jpg' alt='An early probe iteration' width='495' height='370' loading='lazy'>
+                    <figcaption>An early probe design with a thin platinum wire encased in borosilicate glass</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/probe_iteration2.jpg' alt='A more recent probe iteration' width='452' height='370' loading='lazy'>
+                    <figcaption>A later probe design with a body made of quartz glass and molybdenum wires connected to a platinum-coated sensor using conductive carbon paste </figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/3omega-description.jpg' alt='Overview of the 3ω technique and its governing equations' width='1100' height='825' loading='lazy'>
+                    <figcaption>Overview of the 3ω technique</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 3</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>Concentrating solar power (CSP) plants use mirrors (heliostats) to direct sunlight toward a receiver where a heat transfer medium stores that thermal energy and is then transported to a heat exchanger, where it is used to generate electricity via a power cycle. 
+                  The U.S. Department of Energy's Generation 3 CSP (Gen3 CSP) initiative aimed to run these plants at higher temperatures than ever before, but there was little data on the heat transfer media's thermophysical properties (e.g., thermal conductivity &amp; heat capacity).</p>
+                <p>Over my first years of graduate school, I designed an electrothermal probe that could withstand temperatures above 600°C to help fill that gap, particularly for corrosive molten chloride salt environments. 
+                  The probe relied on the 3&#969; technique for measurements. The 3&#969; technique uses a thin (nanoscale) metallic sensor, or heater line, to propagate heat at a given frequency into the specimen. The local change in temperature of the specimen is then measured
+                   by the same sensor and recorded. This data is plotted for various frequencies and fit to a model - in my case, the multi-layered radial heat transfer model. That fitting gives the thermal conductivity and volumetric heat capacity of the specimen.
+                   During this project, I also developed the sensitivity, data, and error analyses in MATLAB to guide probe design and analyze measurements.</p>
+                <a class='m-link' href='https://www.energy.gov/eere/solar/generation-3-concentrating-solar-power-systems-gen3-csp' target='_blank' rel='noopener'>Learn about the Gen3 CSP initiative on Energy.gov →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt1'><img class='mp-thumb' src='graphics/thumbs/Composticon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>An Upgraded Composting System</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt1' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/composting-sketch.jpg' alt='Sketch of the first design iteration' width='666' height='487' loading='lazy'>
+                    <figcaption>Sketch of the first design iteration</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/composting-design1.jpg' alt='CAD of the first iteration' width='588' height='490' loading='lazy'>
+                    <figcaption>CAD of the first iteration</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/composting-design2-sketch.jpg' alt='Sketch of the second design iteration' width='727' height='533' loading='lazy'>
+                    <figcaption>Sketch of the second design iteration</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/composting-design2-CAD.jpg' alt='CAD of the second design iteration' width='641' height='777' loading='lazy'>
+                    <figcaption>CAD of the second design iteration</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 4</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>Bioplastics now appear in many everyday goods, but they need specific conditions to break down. For my first graduate design course, my team designed a composting system that could eventually 
+                  be used in food courts, restaurants, and eateries.</p>
+                <p>Users would drop food and bioplastics into separate chutes, where an infrared (IR) sorter rejects anything that isn't a bioplastic. A shredder then breaks the plastics into smaller pieces, 
+                  and a heated lead screw automatically mixes the pile. We designed the system around the conditions that best degrade polylactic acid (PLA), a common bioplastic - about 60°C, 80% relative humidity, and a tailored mix of bacteria (e.g., Bacillus licheniformis, Bacillus smithii, Bacillus brevis, Geobacillus thermocatenulatus, and Paenibacillus amylolyticus). 
+                  <br>Our second iteration refined the layout, with a touchscreen control panel on the front and a solar panel on top.</p>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt2'><img class='mp-thumb' src='graphics/thumbs/Filter%20Image.png' alt=''><span class='mp-titles'><span class='mp-title'>Senior Thesis: Xylem Water Filters</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt2' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/filter-water-test.jpg' alt='Testing setup using water' width='1100' height='630' loading='lazy'>
+                    <figcaption>Testing setup using water</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/filter-air-test.jpg' alt='Testing setup using air' width='1100' height='649' loading='lazy'>
+                    <figcaption>Testing setup using air</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/filter-water-setup.jpg' alt='Design of the water-based testing system' width='1100' height='1019' loading='lazy'>
+                    <figcaption>Design of the water-based testing system</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/filter-air-setup3.jpg' alt='Simplified CAD of the air testing setup' width='787' height='663' loading='lazy'>
+                    <figcaption>Simplified CAD of the air testing setup</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 4</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>About 2.1 billion people worldwide, most of them in the poorest income quintile, lack safe, readily available drinking water at home. Researchers found that xylem, the tissue that carries water through the sapwood of coniferous trees, can act as an effective, low-cost water filter. But natural materials vary, so manufacturers need a way to check that each filter works.</p>
+                <p>For my senior thesis in Dr. Rohit Karnik's lab, I created protocols and hand-operated instruments for affordable quality control testing during filter manufacturing. One was a syringe-based destructive test that pushes water seeded with dye or particles (e.g., turmeric) through the filter. The other was a non-destructive test modeled on an asthma inhaler, which delivers a set amount of particle-filled air. The goal was to help manufacturers assess each filter's permeability and how well it rejects particles.</p>
+                <a class='m-link' href='https://dspace.mit.edu/handle/1721.1/120268' target='_blank' rel='noopener'>Read my thesis on MIT DSpace →</a>
+                <br><a class='m-link' href='https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0089934' target='_blank' rel='noopener'>Read the original xylem filter paper on PLOS ONE →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt3'><img class='mp-thumb' src='graphics/thumbs/mousevricon.png' alt=''><span class='mp-titles'><span class='mp-title'>Virtual Reality System for Mice</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt3' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/mousevrCAD.jpg' alt='CAD of the new (top, larger) and old (bottom) virtual reality systems' width='356' height='452' loading='lazy'>
+                    <figcaption>CAD of the new (top) and old (bottom) virtual reality systems</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/finalvrdesign.jpg' alt='The final virtual reality system' width='1100' height='825' loading='lazy'>
+                    <figcaption>The newly designed virtual reality system</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/noballnewvr.jpg' alt='Ping-pong air cannons clamped to a skeletal acrylic frame' width='1100' height='825' loading='lazy'>
+                    <figcaption>Ping-pong air cannons clamped to a skeletal acrylic frame</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/newVRwithheadplate.jpg' alt='The new system with its head plate' width='1100' height='825' loading='lazy'>
+                    <figcaption>The new system with its head plate</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 4</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>My MIT research journey started in Dr. Ed Boyden's Synthetic Neurobiology Group, where neuroscientists recorded neural activity in mice as they moved through a virtual environment. These recordings were used to study how neurodegenerative diseases, such as Alzheimer's, progress over time.</p>
+                <p>I designed and built an updated version of the mouse virtual reality system, which included a spherical treadmill (a foam ball floating on ten air cannons), head-plate support, and a projection display. The treadmill was based on a design from the Janelia Research Campus, and I built everything from scratch aside from the foam ball and projection system. I also assessed how well mice could learn more complex tasks in virtual reality, such as licking at particular points in a maze.</p>
+                <p>This project inspired me to teach myself CAD, and it was in this lab that I discovered my love for mechanical design and taking an idea from research to fabrication.</p>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt4'><img class='mp-thumb' src='graphics/thumbs/finalyoyofront.jpg' alt=''><span class='mp-titles'><span class='mp-title'>The Yo-Yodeler</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt4' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/dimetricyoyoviewcad.jpg' alt='CAD of the yo-yo design' width='1035' height='800' loading='lazy'>
+                    <figcaption>CAD of the yo-yo design</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/finalyoyofront.jpg' alt='The finished yo-yo' width='730' height='730' loading='lazy'>
+                    <figcaption>The finished yo-yo</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/All%20molds.jpg' alt='The injection molds and molded parts' width='956' height='668' loading='lazy'>
+                    <figcaption>The injection molds and molded parts</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/yoyoassembly.jpg' alt='Final parts ready for assembly' width='1100' height='733' loading='lazy'>
+                    <figcaption>Final parts ready for assembly</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/yodelers.jpg' alt='The Yo-Yodelers team at the final presentation' width='1100' height='827' loading='lazy'>
+                    <figcaption>The Yo-Yodelers team at the final presentation</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 5</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>In my Design &amp; Manufacturing II course, my team of six took a product from concept to a small production run. We designed a yodeling-themed yo-yo with 
+                  a glow-in-the-dark moon face, a dark blue night-sky body, and a bright red yodeler, all standing atop a green mountain base.</p>
+                <p>At its core, this course taught me how to design for manufacturability. We worked through the techniques behind mass production, from SLA prototyping to machining our own molds. We then injection molded the parts for 50 yo-yos and thermoformed the mountain bases.</p>
+                <a class='m-link' href='https://yoyodelers.weebly.com/' target='_blank' rel='noopener'>See our process on the team website →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt5'><img class='mp-thumb' src='graphics/thumbs/inchwormicon2.png' alt=''><span class='mp-titles'><span class='mp-title'>The Inchworm</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpt5' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/entireinchworm.jpg' alt='The finished inchworm robot' width='1100' height='1466' loading='lazy'>
+                    <figcaption>The finished inchworm robot</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/entire%20inchworm2.jpg' alt='Another angle of the robot' width='1100' height='1466' loading='lazy'>
+                    <figcaption>Another angle of the robot</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/inchwormCAD.jpg' alt='CAD of the inchworm' width='840' height='676' loading='lazy'>
+                    <figcaption>CAD of the inchworm</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/inchworm%20sub%20units.jpg' alt='The inchworm&#39;s sub-units' width='1100' height='825' loading='lazy'>
+                    <figcaption>The inchworm&#39;s sub-units</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/subsystemhold.jpg' alt='A subsystem gripping the rod' width='1100' height='1466' loading='lazy'>
+                    <figcaption>A subsystem gripping the rod</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/inchwormwholesystemhold.jpg' alt='The completed inchworm holding the rod' width='1100' height='1466' loading='lazy'>
+                    <figcaption>The completed inchworm holding the rod</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 6</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>The Inchworm was the first robot I designed and built on my own, made to climb a wooden pole for my Design &amp; Manufacturing I course. It had two clamps made from ABS plastic that I softened and molded around a rod, then lined with rubber for extra grip. 
+                  The robot alternated between clamps, using a lead screw and slots to inch its way up a pole.</p>
+                <p>The final version could grip the pole, but climbing continuously proved difficult. The guides I added made the robot heavier and moved its center of gravity further from the pole, causing it to pivot as it climbed. 
+                  Still, it won a class award for its complex design and taught me a lot about translating engineering concepts into reality.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+      <template id="popup-p7" data-title="Before It's Too Late Podcast" data-meta="ComSciCon · Podcast">
+        <div class='gallery'>
+          <figure class='g-slide is-active'>
+            <img class='g-img' src='graphics/web/BITL%20Icon.png' alt='Before It&#39;s Too Late podcast logo' width='1100' height='1100' loading='lazy'>
+            <figcaption>Before It&#39;s Too Late podcast cover art</figcaption>
+          </figure>
+        </div>
+        <p>After a multi-day science-communication workshop, I decided to explore my interest in science communication further through a podcast. The Before It's Too Late podcast focuses on the ethical questions and conversations around emerging science and technology.
+          <br>First season coming soon.
+        </p>
+        <figure class='m-audio'>
+          <figcaption>Listen to the podcast intro (2:12)</figcaption>
+          <audio controls preload='none' src='sitedocuments/BITL%20Intro.mp3'>
+            <a href='sitedocuments/BITL%20Intro.mp3'>Download the podcast intro (MP3)</a>
+          </audio>
+        </figure>
+        <details class='m-transcript'>
+          <summary>Read transcript</summary>
+          <p>I fell in love with science, particularly biology, in high school, but it wasn’t until I was an undergraduate at MIT that I learned about the vast underbelly of ethical and moral decay that has tainted so much of our scientific history in this country. Like in every other field, science and technology have been susceptible to racism, classism, ableism and the lure of greed. Now, I wonder about the shifting landscape of technology and how future technology will affect our morals and ethics as a society.</p>
+          <p>According to a <a href='https://www.pewresearch.org/short-reads/2019/07/29/americans-have-become-much-less-positive-about-tech-companies-impact-on-the-u-s/' target='_blank' rel='noopener'>2019 Pew Research survey<span class='sr-only'> (opens in a new tab)</span></a>, negative views of technology companies have nearly doubled since 2015 – going from 17% to 33%, while positive views have gone down from 71% to 50%. Today, there is a lot of skepticism surrounding science and technology, but I think it’s important for our nation to engage in difficult conversations around these topics. So, like every other millennial, I made a podcast about it. And this podcast will look at emerging technologies and the ethical questions we must face as these technologies become more prevalent.</p>
+          <p>Here’s how this podcast is going to work. We’ll break the subject matter into various “seasons.” Each season will focus on a particular topic like gene therapies, self-driving cars, mining, maybe artificial intelligence and so on. And don’t worry if you’re not familiar with the latest science and technology, we’ll be sure to break things down. We’ll go into some of the basics of the science, talk to some experts in the field and delve into some of our missteps in the past. Overall, I want to share more about how scientists and engineers are having discussions about ethics and some of the issues and questions that will arise as certain technologies develop.</p>
+          <p>I don’t know exactly where this podcast will take me, but I’m glad you’re here with me for the ride.</p>
+          <p>[Music begins] My name is Bettina Arkhurst. Welcome to “Before It’s Too Late”!</p>
+        </details>
+      </template>
+      <template id="popup-blog" data-title="On the Blog" data-meta="Thoughts &amp; ideas">
+        <p>I'm starting a new blog! Not much there yet. But essentially, most of my work has lived in journal articles, policy proposals, and technical tools. 
+          This blog is where I think out loud about everything else - some of it personal, some of it professional.</p>
+        <p>Some posts will be reflections, some half-baked thoughts I'm still figuring out, some serious and others just for the joy of writing. You don't need to be an engineer or an academic to follow along. Hopefully, you'll find something that resonates with you no matter your background.
+        </p>
+        <a class='m-link' href='https://substack.com/@bettinark' target='_blank' rel='noopener'>Follow along on Substack →</a>
+      </template>
+      <template id="popup-other_passion" data-title="Other passion projects" data-meta="Graduate &amp; undergraduate community and policy work">
+        <div class='mp-list'>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppJ40'><img class='mp-thumb' src='graphics/thumbs/justice40.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Justice40 Policy Position Paper</span><span class='mp-meta'>Journal of Science Policy &amp; Governance</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mppJ40' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/justice40-recommendations.jpg' alt='Diagram showing how three funding recommendations (incorporating Justice40 goals throughout funding opportunities, enabling more in-depth community engagement, and providing funding flexibility) support the full realization of Justice40 goals, leading to thriving communities, energy transition co-benefits, enhanced climate change mitigation, and resilience' width='1100' height='379' loading='lazy'>
+                    <figcaption>How our recommendations support the goals of Justice40. Figure 4 from our policy position paper in the <em>Journal of Science Policy &amp; Governance</em> (2024).</figcaption>
+                  </figure>
+                </div>
+                <p>The Justice40 Initiative, established in 2021, aimed to ensure that at least 40% of the benefits from federal investments in areas such as climate and clean energy went to disadvantaged communities. But the way energy research is funded can make it difficult for researchers and engineers to do the in-depth community engagement needed to reach that goal.</p>
+                <p>My co-author, Wyatt Green Williams, and I reviewed 12 U.S. Department of Energy (DOE) funding opportunities across eight program offices. We found that equity goals were often kept in a separate plan rather than built into the technical work itself. In our paper, we recommended that DOE (i) incorporate Justice40 goals throughout its funding opportunities rather than siloing them, (ii) fund deeper, longer-term community engagement, and (iii) give projects the flexibility to respond to community priorities as they arise.</p>
+                <a class='m-link' href='https://www.sciencepolicyjournal.org/uploads/5/4/3/4/5434385/arkhurst_jspg_23-2__updated_.pdf' target='_blank' rel='noopener'>Read the paper in the Journal of Science Policy &amp; Governance (PDF) →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppMH'><img class='mp-thumb' src='graphics/thumbs/mhc-social.jpg' alt=''><span class='mp-titles'><span class='mp-title'>ME Graduate Student Mental Health Committee</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mppMH' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/mhc-social.jpg' alt='A large group of graduate students gathered around restaurant tables' width='640' height='480' loading='lazy'>
+                    <figcaption>A social we held for mechanical engineering graduate students</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/mhc-team.jpg' alt='Five committee members standing behind a table of wrapped gift bags' width='640' height='640' loading='lazy'>
+                    <figcaption>Committee members making care packages for graduate students taking their qualifying exams</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 2</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>I was a founding member of the Mechanical Engineering Graduate Student Mental Health Committee and spent over four years working with other student volunteers to improve mental health support and culture in Georgia Tech's Woodruff School of Mechanical Engineering.</p>
+                <p>We started as an ad hoc committee. From Fall 2020 to Spring 2022, I led the group as it grew into a team that ran its own initiatives, met with department administrators, and worked on policy proposals.</p>
+                <p>I was also Co-PI for a $5,000 mini grant from the Sloan Foundation's University Centers of Exemplary Mentoring to create an interactive conflict resolution website for Georgia Tech graduate students. 
+                  The project led to a <a href='https://peer.asee.org/promotion-of-student-well-being-via-successful-navigation-through-conflict-resolution-pathways' target='_blank' rel='noopener'>presentation</a> at the 2024 Collaborative Network for Engineering &amp; Computing Diversity (CoNECD) conference.</p>
+                <a class='m-link' href='https://memhc.me.gatech.edu/' target='_blank' rel='noopener'>Visit the committee website →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp1'><img class='mp-thumb' src='graphics/thumbs/star-closing-ceremony.jpg' alt=''><span class='mp-titles'><span class='mp-title'>STAR Internship Program</span><span class='mp-meta'>NREL</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpp1' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/star-closing-ceremony.jpg' alt='Group photo of STAR interns and staff in front of a screen reading NREL Student Training in Applied Research (STAR) Closing Ceremony, August 4, 2022' width='825' height='498' loading='lazy'>
+                    <figcaption>The 2022 STAR closing ceremony. Photo: NLR.</figcaption>
+                  </figure>
+                </div>
+                <p> The Student Training in Applied Research (STAR) Internship Program at the National Renewable Energy Laboratory (NREL) was created to strengthen pipelines to careers in clean energy research
+                  for students at Minority-Serving Institutions (MSIs).</p>
+                <p>As part of my work at NREL (now NLR), I worked with the University Partnerships team to launch and expand the STAR program. Our goal was to deepen NREL's engagement with MSIs and create clearer pathways for underrepresented students to enter energy, sustainability, research, and other STEM sectors.</p>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp0'><img class='mp-thumb' src='graphics/thumbs/dcicon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Quantifying Political Power</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpp0' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/quantifying-power-donation-freq-AGI.jpg' alt='Donation frequency by adjusted gross income' width='1100' height='679' loading='lazy'>
+                    <figcaption>Donation frequency by adjusted gross income</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/quantifying-power-log-donation-log-AGI.jpg' alt='Log of normalized donation amount versus log of income' width='1100' height='679' loading='lazy'>
+                    <figcaption>Log of normalized donation amount versus log of income</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 2</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>What would it look like to measure political power? I learned R in a six-week course, Open Data with R, and used my final project to take the first steps in this thought experiment by looking at who donates to Political Action Committees (PACs).
+                  Part of my inspiration was <a href='https://www.theatlantic.com/magazine/archive/2015/07/power-quiz/395273/' target='_blank' rel='noopener'>a quiz in The Atlantic</a> that estimates your political power based on six categories: money, ideas, force, crowds, governmental authority, and reputation.
+                </p>
+                <p>I compared 2018 donors to the top 20 PACs with IRS income data from the same year, using the average income in each donor's zip code. Donors from wealthier zip codes gave more often, with most donations coming from areas in the top two of six income brackets ($100,000 and up). But donors from lower-income zip codes tended to give a larger share of their area's average income, and some still gave the $5,000 maximum.</p>
+                <p>Income was only part of the story, though. It explained very little of how often people donated (about 6% of the variation), and zip code averages can hide big differences between households. More analysis would be needed to draw firm conclusions, but the project offers a starting framework for looking at the many factors, financial or otherwise, that contribute to our understanding of quantifiable political power in our society.</p>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppIEE'><img class='mp-thumb' src='graphics/thumbs/IEEicon.png' alt=''><span class='mp-titles'><span class='mp-title'>Institute for Engineering Equity (IEE)</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mppIEE' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/IEEicon.jpg' alt='Institute for Engineering Equity logo' width='1100' height='1100' loading='lazy'>
+                    <figcaption>Institute for Engineering Equity logo</figcaption>
+                  </figure>
+                </div>
+                <p>As I began my equity-focused engineering research, I saw that Georgia Tech's College of Engineering had no dedicated home for this kind of work. So, in 2021, I proposed creating an Institute for Engineering Equity (IEE) through the College's Student Innovation Competition - Promoting Equity and Access (SICPEA).</p>
+                <p>The proposal focused on three issues: (i) the underrepresentation of racial and gender minority graduate students, (ii) the lack of opportunities and resources for underrepresented students who want to do research that impacts their communities, and (iii) the lack of an institutionalized way to work at the intersection of engineering and equity. To address these, I recommended a research institute with strong foundations in mentorship, professional development, and community engagement, along with a Ph.D. fellowship renewable for up to five years.</p>
+                <p>I also surveyed members of the College to see if others wanted a space like this, too. Of the 93 people who responded, 67% said they would be interested in the institute and another 27% indicated they may be interested.</p>
+                <a class='m-link' href='sitedocuments/IEE%20Proposal.pdf' target='_blank' rel='noopener'>Read the full proposal (PDF) →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp5'><img class='mp-thumb' src='graphics/thumbs/covidhackathonicon.png' alt=''><span class='mp-titles'><span class='mp-title'>COVID-19 Policy Hackathon</span><span class='mp-meta'>Virtual</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpp5' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/covidhackathonicon.jpg' alt='COVID-19 Policy Hackathon logo' width='408' height='407' loading='lazy'>
+                    <figcaption>COVID-19 Policy Hackathon logo</figcaption>
+                  </figure>
+                </div>
+                <p>In June 2020, I joined a 36-hour virtual hackathon focused on designing policy proposals for the economic challenges brought on by COVID-19. My team of five was on the firms and workers track, and we looked at how the city of Seattle could better support lower-income workers facing layoffs.</p>
+                <p>We wrote a policy memo recommending that the city evaluate its existing workforce programs, connect them into one system, and create upskilling opportunities that prepare people for changing industries rather than for a single job. We also proposed covering part of employees' wages while they trained, so that both workers and small businesses could benefit.</p>
+                <a class='m-link' href='sitedocuments/Team73_policy_memo.pdf' target='_blank' rel='noopener'>Read our policy memo (PDF) →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp3'><img class='mp-thumb' src='graphics/thumbs/raklogo.png' alt=''><span class='mp-titles'><span class='mp-title'>MIT Random Acts of Kindness Week</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpp3' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/raklogo.jpg' alt='Random Acts of Kindness Week logo' width='741' height='741' loading='lazy'>
+                    <figcaption>Random Acts of Kindness Week logo</figcaption>
+                  </figure>
+                </div>
+                <p>During my first year at MIT, my friend Cory and I talked about the need for more upliftment on campus. The next year, with support from the MindHandHeart Innovation Fund and several other MIT offices, we turned that idea into MIT's Random Acts of Kindness (RAK) Week - a week dedicated to forming connections and starting conversations on campus, 
+                  as well as making it easier for students and staff to find the support resources they need.</p>
+                <p>For the first RAK Week in spring 2016, volunteers handed out about 1,000 flowers and 500 goody bags, and students shared their mental health experiences at an open mic night. We also encouraged departments and student groups to come up with their own acts of kindness. RAK Week returned the following year and grew into an annual event at MIT, celebrating its 10th anniversary in 2026.</p>
+                <a class='m-link' href='https://news.mit.edu/2016/sophomores-champion-random-acts-of-kindness-week-0317' target='_blank' rel='noopener'>Read about the first RAK Week on MIT News →</a>
+                <br><a class='m-link' href='https://thetech.com/2016/04/05/rakweek-v136-n10' target='_blank' rel='noopener'>Read the RAK Week recap in The Tech →</a>
+                <br><a class='m-link' href='https://www.technologyreview.com/s/604077/a-random-act-of-kindness-in-the-infinite-corridor/' target='_blank' rel='noopener'>Read about the second RAK Week in MIT Technology Review →</a>
+                <br><a class='m-link' href='https://news.mit.edu/2019/mit-rak-week-spreading-kindness-four-years-and-counting-0424' target='_blank' rel='noopener'>Read about the fourth year of RAK Week on MIT News →</a>
+              </div>
+            </div>
+          </div>
+          <div class='mp-item'>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp4'><img class='mp-thumb' src='graphics/thumbs/Caseicon.png' alt=''><span class='mp-titles'><span class='mp-title'>CASE Food Insecurity Team</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <div class='mp-panel' id='mpp4' role='region'>
+              <div class='mp-panel-inner'>
+                <div class='gallery'>
+                  <figure class='g-slide is-active'>
+                    <img class='g-img' src='graphics/web/foodcarepackage.jpg' alt='Free Food Care Package program banner' width='1100' height='365' loading='lazy'>
+                    <figcaption>Free Food Care Package program banner</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/cookingtips.jpg' alt='Cooking tips included in the care packages' width='1100' height='1424' loading='lazy'>
+                    <figcaption>Cooking tips included in the care packages</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/recipetips.jpg' alt='Recipes included in the care packages' width='1100' height='1424' loading='lazy'>
+                    <figcaption>Recipes included in the care packages</figcaption>
+                  </figure>
+                  <figure class='g-slide'>
+                    <img class='g-img' src='graphics/web/CASE%20FI%20T2T%20Poster.jpg' alt='Poster for the end-of-year food collection' width='1100' height='1556' loading='lazy'>
+                    <figcaption>Poster for the end-of-year food collection</figcaption>
+                  </figure>
+                  <div class='g-nav'>
+                    <button type='button' class='g-btn g-prev' aria-label='Previous image'>&lsaquo;</button>
+                    <span class='g-count' aria-live='polite'>1 / 4</span>
+                    <button type='button' class='g-btn g-next' aria-label='Next image'>&rsaquo;</button>
+                  </div>
+                </div>
+                <p>At the beginning of my junior year, I was talking with friends about stories and experiences of not being able to afford food in college and decided to do something about it. I learned that a student group, Class Awareness, Support, and Equality (CASE), had surveyed undergraduates 
+                  and found that <a href='https://thetech.com/2017/10/12/case-survey-results' target='_blank' rel='noopener'>more than 10% had been unable to afford food at some point while at MIT</a>. I joined CASE and led its food insecurity team in my senior year.</p>
+                <p>With funding from the MIT Women's League, we launched a Free Food Care Package program in January 2018 that gave students fresh groceries, recipes, and cooking tips. The program continued that summer and expanded to include graduate students.</p>
+                <p>We also started food pantries in the undergraduate dorms without dining halls and restocked them by collecting non-perishable food as students moved out at the end of the year. Along the way, we advised the Division of Student Life as it worked to open a 
+                  <a href='https://news.mit.edu/2018/mit-techmart-at-cost-grocery-store-pilot-opens-in-walker-memorial-0926' target='_blank' rel='noopener'>low-cost market on campus</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       SECTION: CONTACT  (menu link: data-jump="contact")
+       "Let's work together" expandable descriptions, then the contact form.
+       ====================================================================== -->
+  <section id="contact">
+    <div class="wrap-narrow">
+      <div class="sec-head">
+        <h2 class="display" data-typed>Let's work together</h2>
+        <p>There are a lot of ways we could collaborate. Find some (non-exhaustive) examples below.</p>
+      </div>
+
+      <div class="accordion">
+
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" aria-controls="acc-3">
+            <span class="acc-titles"><span class="acc-title">Community organizers & changemakers</span></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel" id="acc-3" role="region">
+            <div class="acc-panel-inner">
+              <p>Whether you are hoping to positively transform the places you love, build more resilient systems,
+                or reimagine the tech or infrastructure affecting your community, I would love to learn more and explore ways we could partner together.
+              </p>
+              <button type="button" class="connect-link" data-jump="contactForm">Let's connect &darr;</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" aria-controls="acc-2">
+            <span class="acc-titles"><span class="acc-title">Researchers &amp; engineers</span></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel" id="acc-2" role="region">
+            <div class="acc-panel-inner">
+              <p> Interested in exploring frameworks and tools to build more responsible, community-centered technologies? I'd love to collaborate on research, grants, papers, convenings, and workshops, among other things.</p>
+              <button type="button" class="connect-link" data-jump="contactForm">Let's connect &darr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false" aria-controls="acc-1">
+            <span class="acc-titles"><span class="acc-title">Utilities &amp; developers</span></span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel" id="acc-1" role="region">
+            <div class="acc-panel-inner">
+              <p> I've worked with large utilities across the U.S. on asset management, tech & data, and wildfire strategies. I've seen firsthand how difficult it is to get both internal and external alignment
+                for critical decisions. That's where I come in. Pressure test your options and get alignment earlier and faster. </p>
+              <button type="button" class="connect-link" data-jump="contactForm">Let's connect &darr;</button>
+              </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- The contact form itself. -->
+      <div id="contactForm" class="contact-block">
+        <h3 class="contact-head">Get in touch</h3>
+        <p class="contact-intro">Whether it's to discuss a project, a paper, or another opportunity, I look forward to hearing from you!</p>
+
+        <form class="contact-form" id="contactFormEl">
+          <input type="hidden" name="access_key" value="6a4786d4-a01c-4d48-a98c-091daba2db51" />
+          <input type="hidden" name="subject" value="New message from your personal website" />
+          <input type="hidden" name="from_name" value="Bettina Arkhurst website" />
+          <input type="checkbox" name="botcheck" id="cf-botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+          </div>
+          <p class="form-note" id="cf-note" role="status" aria-live="polite"></p>
+          <button type="submit" class="cf-submit">Send message</button>
+        </form>
+
+        <p class="contact-connect">Or connect with me on <a href="https://www.linkedin.com/in/bettinark/">LinkedIn</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2027 Bettina K. Arkhurst, Ph.D. </p>
+</footer>
+
+
+<div class="modal-overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="Close">×</button>
+    <p class="m-kicker" id="modal-kicker"></p>
+    <h3 id="modal-title" class="display"></h3>
+    <p class="m-meta" id="modal-meta"></p>
+    <div class="m-body" id="modal-body"></div>
+    <div class="card-nav" id="cardNav">
+      <button type="button" class="g-btn" id="cardPrev">&lsaquo;</button>
+      <span class="skills-count" id="cardCount" aria-hidden="true"></span>
+      <button type="button" class="g-btn" id="cardNext">&rsaquo;</button>
+      <span class="sr-only" id="cardStatus" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   JAVASCRIPT — the interactive behavior of the page.
+   ----------------------------------------------------------------------------
+   Everything is wrapped in (function(){ ... })(); — an "IIFE" (Immediately
+   Invoked Function Expression). That's just a private box: any variable created
+   inside stays inside, so it can't clash with other scripts. It runs once,
+   immediately, as the page loads.
+
+   Sections below, in order:
+     1. Theme toggle      — the Day/Night switch
+     2. Helpers           — reduceMotion(), smooth scrolling
+     3. Typed headings    — the typewriter effect on section titles
+     4. Nav + Explore     — smooth-scroll to a section when a link is clicked
+     5. Hamburger menu    — open/close the full-screen mobile menu
+     6. Skip link         — keyboard "skip to content"
+     7. Contact form      — validate the form and send the message
+     8. Collaborate       — the expanding accordion
+     9. Modals            — the card pop-ups (and the inner "Other projects" lists)
+   ============================================================================ */
+(function(){
+  /* ===== 1. THEME TOGGLE (Day / Night) =====
+     We store the current theme in the data-theme attribute on the <html> tag.
+     The CSS at the top reacts to that attribute and repaints everything. */
+  var root = document.documentElement;                 // the <html> element
+  var toggle = document.getElementById('themeToggle'); // the Day/Night button
+
+  // Apply a theme ("light" or "dark") and update the button's accessibility label.
+  // Expanding panels are marked as regions; name each one after the button that
+  // opens it so screen readers announce what the region contains.
+  function nameRegions(scope){
+    scope.querySelectorAll('[aria-controls]').forEach(function(btn, i){
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel || panel.getAttribute('role') !== 'region') return;
+      if(!btn.id) btn.id = panel.id + '-label';
+      panel.setAttribute('aria-labelledby', btn.id);
+    });
+  }
+  nameRegions(document);
+
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  // On load, respect the visitor's operating-system preference (light or dark).
+  // We intentionally do NOT save the choice to the browser, so it works even in
+  // sandboxed preview frames that block storage.
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+  // Each click flips between light and dark.
+  toggle.addEventListener('click', function(){
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ===== 2. HELPER =====
+     Returns true if the visitor asked their device to minimize motion. We check
+     this before running any animation, so we can skip it for them. */
+  function reduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  /* ===== 3. TYPED SECTION HEADINGS (typewriter effect) =====
+     Every heading with a data-typed attribute gets typed out one letter
+     at a time the first time it scrolls into view. */
+  (function(){
+    var typed = document.querySelectorAll('[data-typed]');
+    // Save each heading's full text, then clear it so it can be typed back in.
+    // Screen readers get the full text right away from a visually hidden copy;
+    // the letters people see are typed into a separate copy screen readers skip.
+    typed.forEach(function(el){
+      el.dataset.full = el.textContent.trim();
+      if(reduceMotion()) return;
+      el.textContent = '';
+      var sr = document.createElement('span');
+      sr.className = 'sr-only'; sr.textContent = el.dataset.full;
+      var vis = document.createElement('span');
+      vis.className = 'typed-text'; vis.setAttribute('aria-hidden','true');
+      el.appendChild(sr); el.appendChild(vis);
+    });
+    // If reduced motion is on, the headings keep their full text: stop here.
+    if(reduceMotion()) return;
+    // Types one heading out, one character every 84 milliseconds (or the
+    // element's data-type-speed, which the hero tagline uses to finish quickly).
+    function typeIn(el){
+      var full = el.dataset.full;
+      var speed = parseInt(el.dataset.typeSpeed, 10) || 84;
+      var i = 0;
+      el.classList.add('typing');            // shows the blinking cursor (see CSS)
+      (function step(){                      // a small self-calling loop
+        if(i <= full.length){
+          el.querySelector('.typed-text').textContent = full.slice(0, i); // show the first i characters
+          i++;
+          setTimeout(step, speed);           // wait, then add the next letter
+        } else {
+          el.classList.remove('typing');     // done: stop, then hide the cursor
+          el.classList.add('done-caret');
+          setTimeout(function(){ el.classList.remove('done-caret'); }, 1400);
+        }
+      })();
+    }
+    // An IntersectionObserver tells us when an element scrolls into view, so each
+    // heading types itself only when the visitor actually reaches it.
+    if('IntersectionObserver' in window){
+      // "Watch" each heading. threshold:0.6 means "fire when 60% of it is visible."
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting && !e.target.dataset.typedDone){
+            e.target.dataset.typedDone = '1';   // remember we've done this one
+            typeIn(e.target);                    // run the typewriter effect
+            obs.unobserve(e.target);             // stop watching; it only types once
+          }
+        });
+      }, { threshold:0.6 });
+      typed.forEach(function(el){ obs.observe(el); });
+    } else {
+      // Very old browsers without IntersectionObserver: just show the text.
+      typed.forEach(function(el){ el.querySelector('.typed-text').textContent = el.dataset.full; });
+    }
+  })();
+
+  /* ===== 3b. REVEAL-ON-SCROLL (portrait slides in from the left) =====
+     Any element with the class "reveal-left" gets the "in-view" class added the
+     first time it scrolls into view, which triggers the CSS slide + fade. */
+  (function(){
+    var items = document.querySelectorAll('.reveal-left');
+    if(!items.length) return;
+    // Reduced motion or no observer support: just show them in place immediately.
+    if(reduceMotion() || !('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in-view');
+          obs.unobserve(e.target);      // animate only once
+        }
+      });
+    }, { threshold:0.25 });
+    items.forEach(function(el){ obs.observe(el); });
+  })();
+
+  /* Venture photos fade in once, the first time the section is reached or
+     scrolled past (e.g. jumping straight to a later section), and then stay. */
+  (function(){
+    var sec = document.getElementById('venture');
+    if(!sec || reduceMotion() || !('IntersectionObserver' in window)) return;   // just shown
+    sec.classList.add('pics-hidden');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting || e.boundingClientRect.top < 0){
+          sec.classList.add('pics-shown');
+          sec.classList.remove('pics-hidden');
+          obs.disconnect();
+        }
+      });
+    }, { threshold:0.2 });
+    obs.observe(sec);
+  })();
+
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+
+  /* ===== 4. NAVIGATION: smooth-scroll to a section =====
+     The stopping point is set in the CSS (scroll-padding-top on html, and
+     scroll-margin-top on the sections), so buttons and links land the same way. */
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if(!el) return;                                   // nothing to do if not found
+    el.scrollIntoView({ block:'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
+
+  // Arriving on a link like /#projects: the page can still grow while fonts load,
+  // which would leave you short of the section. Keep it lined up for the first few
+  // seconds, or until the visitor scrolls, taps or types.
+  (function(){
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if(!el || !window.ResizeObserver) return;
+    var ro = new ResizeObserver(function(){ el.scrollIntoView({ block:'start', behavior:'instant' }); });
+    function stop(){ ro.disconnect(); events.forEach(function(n){ window.removeEventListener(n, stop); }); }
+    var events = ['wheel','touchstart','keydown','mousedown'];
+    events.forEach(function(n){ window.addEventListener(n, stop, { passive:true }); });
+    ro.observe(document.getElementById('main'));
+    window.addEventListener('load', function(){ setTimeout(stop, 3000); });
+  })();
+
+  // Every element with data-jump="sectionId" (nav buttons, the Explore arrow, the
+  // "I want to connect" link) scrolls to that section when clicked. Using JS here
+  // (instead of href="#id") avoids changing the URL, which prevents a scrolling
+  // bug inside embedded preview frames.
+  document.querySelectorAll('[data-jump]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();                 // don't let the browser do its own thing
+      var target = el.getAttribute('data-jump');
+      var wasOpen = primaryNav.classList.contains('open');
+      closeMenu();                        // close the mobile menu first (unlocks scrolling)
+      if(wasOpen){
+        // Wait for the menu to finish closing and the scroll lock to release,
+        // THEN scroll — otherwise the page can't move while the menu covers it.
+        setTimeout(function(){ scrollToId(target); }, 60);
+      } else {
+        scrollToId(target);
+      }
+    });
+  });
+
+  // Clicking the "B" logo / name scrolls back to the very top.
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    closeMenu();
+  });
+
+  /* ===== 4b. SKILLS BROWSER =====
+     One skill category at a time: pick a tab, use the arrows, press the arrow
+     keys while a tab is focused, or swipe on a phone. Without JavaScript every
+     category simply shows at once. */
+  (function(){
+    var block = document.querySelector('.skills-block');
+    if(!block) return;
+    var tablist = block.querySelector('[role="tablist"]');
+    var tabs = Array.prototype.slice.call(block.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(block.querySelectorAll('[role="tabpanel"]'));
+    var count = block.querySelector('.skills-count');
+    var current = 0;
+    block.classList.add('skills-js');
+    // number each pill so the CSS can stagger them in
+    panels.forEach(function(p, j){
+      var pills = p.querySelectorAll('.pills li');
+      Array.prototype.forEach.call(pills, function(li, i){ li.style.setProperty('--i', i); });
+      // the small number on each tab = how many skills are in its panel
+      var n = tabs[j] && tabs[j].querySelector('.n'); if(n) n.textContent = pills.length;
+    });
+    function show(i, focusTab){
+      var n = tabs.length;
+      var dir = i > current ? 1 : -1;
+      i = (i + n) % n;
+      tabs.forEach(function(t, j){
+        t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+        t.tabIndex = j === i ? 0 : -1;
+      });
+      panels.forEach(function(p, j){ p.hidden = j !== i; });
+      var panel = panels[i];
+      panel.style.setProperty('--from', (dir * 14) + 'px');
+      panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter');
+      count.textContent = (i + 1) + ' / ' + n;
+      // keep the chosen tab visible in the scrolling row without moving the page
+      var t = tabs[i];
+      if(tablist.scrollWidth > tablist.clientWidth){
+        tablist.scrollLeft = t.offsetLeft - tablist.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+      }
+      updateEdge();
+      if(focusTab) t.focus({ preventScroll:true });
+      current = i;
+    }
+    // drop the right-edge fade once the tab row is scrolled all the way over
+    function updateEdge(){ tablist.classList.toggle('at-end', tablist.scrollLeft + tablist.clientWidth >= tablist.scrollWidth - 2); }
+    tablist.addEventListener('scroll', updateEdge, { passive:true });
+    window.addEventListener('resize', updateEdge);
+    updateEdge();
+    tabs.forEach(function(t, i){ t.addEventListener('click', function(){ show(i, false); }); });
+    tablist.addEventListener('keydown', function(e){
+      var k = e.key;
+      if(k === 'ArrowRight'){ e.preventDefault(); show(current + 1, true); }
+      else if(k === 'ArrowLeft'){ e.preventDefault(); show(current - 1, true); }
+      else if(k === 'Home'){ e.preventDefault(); show(0, true); }
+      else if(k === 'End'){ e.preventDefault(); show(tabs.length - 1, true); }
+    });
+    block.querySelector('.skills-prev').addEventListener('click', function(){ show(current - 1, false); });
+    block.querySelector('.skills-next').addEventListener('click', function(){ show(current + 1, false); });
+    // swipe left/right on the skills to move between categories
+    var stage = block.querySelector('.skill-groups'), x0 = null, y0 = null;
+    stage.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
+    stage.addEventListener('touchend', function(e){
+      if(x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1), false);
+      x0 = null;
+    });
+    panels.forEach(function(p, j){ p.hidden = j !== 0; });
+  })();
+
+  // Underline the menu item for the section you're reading: the last section
+  // whose top has passed the middle of the screen.
+  (function(){
+    var navLinks = document.querySelectorAll('.nav-link[data-jump]');
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var line = window.pageYOffset + window.innerHeight * 0.45, id = null;
+      sections.forEach(function(sec){ if(sec.getBoundingClientRect().top + window.pageYOffset <= line) id = sec.id; });
+      navLinks.forEach(function(l){
+        if(l.getAttribute('data-jump') === id) l.setAttribute('aria-current','true');
+        else l.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ===== 5. HAMBURGER MENU (mobile only) =====
+     On narrow screens the nav links are hidden until you tap the hamburger,
+     which slides in a full-screen menu. We show/hide it by adding/removing the
+     "open" class (the CSS handles the sliding animation). */
+  var hamburger = document.getElementById('hamburger');
+  var primaryNav = document.getElementById('primaryNav');
+  var menuClose = document.getElementById('menuClose');   // the × button inside the menu
+
+  // Locks/unlocks page scrolling behind the menu and the pop-ups. This must go on
+  // <html>, not <body>: locking <body> un-sticks the menu bar and sends it (and the
+  // menu inside it) to the very top of the page.
+  function lockScroll(on){ document.documentElement.style.overflow = on ? 'hidden' : ''; }
+
+  function openMenu(){
+    primaryNav.classList.add('open');
+    hamburger.setAttribute('aria-expanded','true');   // tell screen readers it's open
+    hamburger.setAttribute('aria-label','Close menu');
+    lockScroll(true);                                 // stop the page behind from scrolling
+    // Move focus to the × for keyboard users (preventScroll keeps the page where it is).
+    if(menuClose) menuClose.focus({ preventScroll:true });
+  }
+  function closeMenu(){
+    if(!primaryNav.classList.contains('open')) return; // already closed → do nothing
+    primaryNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+    hamburger.setAttribute('aria-label','Open menu');
+    lockScroll(false);                                 // allow scrolling again
+    hamburger.focus({ preventScroll:true });           // return focus to the hamburger
+  }
+  // The hamburger toggles between open and closed.
+  hamburger.addEventListener('click', function(){
+    hamburger.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+  });
+  // The × button inside the menu closes it.
+  if(menuClose) menuClose.addEventListener('click', closeMenu);
+  // Pressing the Escape key also closes the menu.
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+  // If the screen gets wide enough for the full menu bar (e.g. a tablet is turned
+  // sideways) while the menu is open, close it so the page isn't left locked.
+  window.addEventListener('resize', function(){ if(window.innerWidth > 1000) closeMenu(); });
+
+  /* ===== 6. SKIP LINK (accessibility) =====
+     Moves keyboard focus straight to the main content. -----------------------*/
+  var skip = document.getElementById('skipLink');
+  if(skip){
+    skip.addEventListener('click', function(){
+      var main = document.getElementById('main');
+      if(main){ main.setAttribute('tabindex','-1'); main.focus(); window.scrollTo({top:0, behavior: reduceMotion() ? 'auto':'smooth'}); }
+    });
+  }
+
+  /* ===== 7. CONTACT FORM (Web3Forms) =====
+     WHY THIS SETUP (security rationale for a public GitHub Pages site):
+       On GitHub Pages there is no server you control and all of this HTML/JS is
+       public — anyone can "view source". So the rule is: never put a real secret
+       (an SMTP password, a sending API key, or even your email address) in this
+       file. Instead the form talks ONLY to Web3Forms, and the worst thing a
+       visitor can learn from the source is the Web3Forms access key, which is
+       safe to be public: it only delivers to the email you verified and cannot be
+       used to read your address or send mail as you. All spam filtering happens on
+       Web3Forms' servers, where an attacker can't see or bypass it.
+
+    HOW TO RECEIVE MESSAGES:
+        1. Go to https://web3forms.com, enter your email, and copy the free "access key" 
+        they give you.
+        2. Paste it into the hidden <input name="access_key"> in the form markup
+        (Contact section). The script reads it from there.
+
+    HARDENING - do these in the Web3Forms DASHBOARD (server-side, so they can't be seen or edited from this public code):
+        - If spam becomes a problem, turn on their captcha (hCaptcha). The form ALSO needs the hCaptcha box added to
+          this page first - switching it on in the dashboard alone could block real messages.
+        - If your plan allows it, enable DOMAIN RESTRICTION so only submissions from your own domain are accepted.
+        - Consider delivering to an alias (e.g. a "+contact" address) instead of your main email, so you can filter and track messages.
+        If the key is ever abused, you can rotate the alias without changing your main email. 
+    Defense in depth: keep the honeypot below EVEN IF you enable a captcha - it silently catches cheap bots without bothering real people. 
+
+    AFTER DEPLOYING: send yourself a test message to confirm it arrives, and check
+     that real submissions are NOT being caught by the honeypot.
+
+     NOTE: Web3Forms' exact free-tier features, limits, and captcha options can
+     change over time — verify current specifics on their site. No public form is
+     ever 100% spam-proof; the goal is to make it filtered-before-it-reaches-you
+     and unrewarding for bots, which this does.
+
+     OPTIONAL "email me directly" link: set the three EMAIL_* parts below and the
+     link builds a mailto: at click time. The address is assembled from pieces in
+     JavaScript (never written as plain text here) so address-harvesting bots that
+     scrape the page source don't find it. Leaving the parts blank removes the link. */
+  var keyInput = document.querySelector('#contactFormEl input[name="access_key"]');
+  var WEB3FORMS_KEY = keyInput ? keyInput.value : "";   // read from the hidden input in the form
+  var WEB3FORMS_URL = "https://api.web3forms.com/submit";
+
+  // Obfuscated direct-email parts. Fill these in to enable the "email me
+  // directly" link (leave as-is to hide that link). For an address like
+  // name AT example DOT com, set: EMAIL_USER="name"; EMAIL_DOMAIN="example"; EMAIL_TLD="com".
+  var EMAIL_USER = "bettinark";
+  var EMAIL_DOMAIN = "seraphire";   
+  var EMAIL_TLD = "tech";      
+  function buildEmail(){   // reassembles the address only when needed
+    if(!EMAIL_USER || !EMAIL_DOMAIN || !EMAIL_TLD) return "";
+    return EMAIL_USER + "@" + EMAIL_DOMAIN + "." + EMAIL_TLD;
+  }
+
+  // Wire up the "email me directly" link (only if the parts above are filled).
+  var emailLink = document.getElementById('email-direct');
+  if(emailLink){
+    var addr = buildEmail();
+    if(addr){
+      emailLink.addEventListener('click', function(e){
+        e.preventDefault();
+        window.location.href = 'mailto:' + addr + '?subject=' +
+          encodeURIComponent('Hello from your website');
+      });
+    } else {
+      // No address configured: remove the link (and a leading ", or ") so the
+      // sentence still reads cleanly.
+      var parent = emailLink.parentNode;
+      emailLink.remove();
+      if(parent){ parent.innerHTML = parent.innerHTML.replace(/,\s*or\s*\.?\s*$/,'.').replace(/,\s*or\s*$/,'.'); }
+    }
+  }
+
+  var form = document.getElementById('contactFormEl');
+  if(form){                                        // only run if the form exists
+    // Turn off the browser's own pop-up checks only now that our script is
+    // running and doing the checking itself. If the script ever fails to load,
+    // the "required" attributes in the markup still block an empty submission.
+    form.noValidate = true;
+    var note = document.getElementById('cf-note'); // the little status line
+    var honeypot = document.getElementById('cf-botcheck');
+    // Grab the three input boxes so we can read what the visitor typed.
+    var fields = {
+      name: document.getElementById('cf-name'),
+      email: document.getElementById('cf-email'),
+      message: document.getElementById('cf-message')
+    };
+    // Flags a field as valid/invalid (turns its border red via CSS).
+    function setError(el, on){ el.setAttribute('aria-invalid', on ? 'true' : 'false'); }
+    // A quick check that an email looks like "something@something.something".
+    function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    // Once the visitor fixes a highlighted field, clear its red border as they type.
+    [fields.name, fields.email, fields.message].forEach(function(el){
+      el.addEventListener('input', function(){
+        if(el.getAttribute('aria-invalid') === 'true'){
+          var good = el === fields.email ? validEmail(el.value.trim()) : !!el.value.trim();
+          if(good) setError(el, false);
+        }
+      });
+    });
+
+    // Runs when the visitor presses "Send message".
+    form.addEventListener('submit', function(e){
+      e.preventDefault();          // stop the browser's default page reload
+      note.className = 'form-note';
+
+      // Honeypot: if the hidden checkbox got filled, it's a bot. Pretend success
+      // and send nothing.
+      if(honeypot && honeypot.checked){
+        form.reset(); note.textContent = 'Thanks — your message has been sent.'; return;
+      }
+
+      // Check all three fields; mark any empty/invalid one and remember if all are OK.
+      var ok = true;
+      if(!fields.name.value.trim()){ setError(fields.name,true); ok=false; } else setError(fields.name,false);
+      if(!validEmail(fields.email.value.trim())){ setError(fields.email,true); ok=false; } else setError(fields.email,false);
+      if(!fields.message.value.trim()){ setError(fields.message,true); ok=false; } else setError(fields.message,false);
+
+      // If something's missing, show a message, put the cursor in the first
+      // problem field, and stop here — nothing is sent.
+      if(!ok){
+        note.textContent = 'Please fill in your name, a valid email, and a message.';
+        note.classList.add('error');
+        form.querySelector('[aria-invalid="true"]').focus();
+        return;
+      }
+
+      // If the access key hasn't been set yet, don't attempt a send — just
+      // acknowledge politely (useful while previewing before going live).
+      if(!WEB3FORMS_KEY || WEB3FORMS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY'){
+        note.textContent = 'Thanks, ' + fields.name.value.trim().split(' ')[0] +
+          '! This form isn\u2019t connected to an inbox yet — for now, please use the links below.';
+        return;
+      }
+
+      // Send to Web3Forms. We build the payload from the form itself (FormData),
+      // which automatically includes the hidden access_key, subject, and honeypot.
+      note.textContent = 'Sending…';
+      var data = new FormData(form);
+      fetch(WEB3FORMS_URL, {
+        method:'POST',
+        headers:{'Accept':'application/json'},
+        body: data
+      }).then(function(r){ return r.json(); }).then(function(res){
+        if(res && res.success){
+          form.reset();
+          note.textContent = 'Thanks — your message has been sent.';
+        } else {
+          note.textContent = 'Something went wrong. Please try again or use the links below.';
+          note.classList.add('error');
+        }
+      }).catch(function(){
+        note.textContent = 'Something went wrong. Please try again or use the links below.';
+        note.classList.add('error');
+      });
+    });
+  }
+
+  /* ===== 8. COLLABORATE ACCORDION ("Looking for thought partners") =====
+     Each item has a header button (.acc-head) and a hidden panel (.acc-panel).
+     Clicking a header expands its panel and collapses the others, so only one
+     description is open at a time. The panel is a CSS grid row that animates
+     from 0fr (collapsed) to 1fr (expanded) — see the .acc-panel CSS — so we just
+     toggle a data-open attribute rather than measuring and animating pixel
+     heights, which used to force a full-page layout recompute on every frame. */
+  document.querySelectorAll('.acc-head').forEach(function(head){
+    var panel = document.getElementById(head.getAttribute('aria-controls'));
+    head.addEventListener('click', function(){
+      var isOpen = head.getAttribute('aria-expanded') === 'true';
+      // First, close every panel (so opening one closes the rest).
+      document.querySelectorAll('.acc-head').forEach(function(other){
+        if(other !== head){
+          other.setAttribute('aria-expanded','false');
+          var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+          if(otherPanel) otherPanel.removeAttribute('data-open');
+        }
+      });
+      // Then toggle the one that was clicked.
+      if(isOpen){
+        head.setAttribute('aria-expanded','false');
+        panel.removeAttribute('data-open');
+      } else {
+        head.setAttribute('aria-expanded','true');
+        panel.setAttribute('data-open','true');
+      }
+    });
+  });
+
+  /* ===== 9. MODALS (the card pop-ups) =====
+     Every card with data-modal="KEY" opens the one shared pop-up and fills it
+     from <template id="popup-KEY"> (the templates sit at the end of the What I
+     do and Projects sections). The two "other_*" pop-ups contain a
+     nested accordion (the expandable list of extra projects). */
+  // Looks up a pop-up's content from its <template id="popup-KEY"> in the page.
+  function getContent(key){
+    var t=document.getElementById('popup-'+key); if(!t) return null;
+    return { kicker:t.getAttribute('data-kicker'), title:t.getAttribute('data-title'),
+             meta:t.getAttribute('data-meta'), body:t.innerHTML };
+  }
+
+  // Grab the pop-up's pieces once, so we can reuse the SAME pop-up for every card.
+  var overlay=document.getElementById('overlay');       // dark background + centering box
+  var kickerEl=document.getElementById('modal-kicker'); // small label at the top of the pop-up
+  var titleEl=document.getElementById('modal-title');   // the pop-up heading
+  var metaEl=document.getElementById('modal-meta');     // a small sub-line under the heading
+  var bodyEl=document.getElementById('modal-body');     // where the main text goes
+  var closeBtn=document.getElementById('modalClose');   // the × button
+  var modalEl=overlay.querySelector('.modal');          // the white card itself
+  var lastFocused=null;                                 // remember what to re-focus on close
+
+  // Accessibility: while the pop-up is open, keep keyboard focus (the Tab key)
+  // cycling INSIDE it, instead of drifting to the hidden page behind it.
+  function trapFocus(e){
+    if(e.key!=='Tab') return;
+    var f=Array.prototype.filter.call(modalEl.querySelectorAll('button, a[href], summary, audio[controls], [tabindex="0"]'),
+      function(el){ return el.offsetParent !== null; });  // focusable things you can see in the pop-up
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    // Shift+Tab on the first item wraps to the last; Tab on the last wraps to the first.
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+  // Google Analytics: records which project was opened. Does nothing in local
+  // previews, or if a visitor blocks Analytics (window.gtag only exists live).
+  function trackProject(type, name){
+    if(window.gtag) window.gtag('event', 'select_content', { content_type:type, content_id:name });
+  }
+  // Fills the pop-up with the content for the given key (e.g. "p1").
+  function fillModal(key){
+    var c=getContent(key); if(!c) return false;          // unknown key → do nothing
+    bodyEl.querySelectorAll('audio, video').forEach(function(m){ m.pause(); });  // stop any audio from the card before
+    kickerEl.textContent=c.kicker||''; kickerEl.style.display=c.kicker?'block':'none';
+    titleEl.textContent=c.title||'';
+    metaEl.textContent=c.meta||''; metaEl.style.display=c.meta?'block':'none';
+    overlay.scrollTop=0;                                 // start scrolled to the top of the new content
+    bodyEl.innerHTML=c.body||'';                         // body may contain HTML (replaces any previous project's accordion state too)
+    nameRegions(bodyEl);
+    // gallery counters ("1 / N") count their own pictures
+    bodyEl.querySelectorAll('.gallery').forEach(function(g){
+      var c = g.querySelector('.g-count'); if(c) c.textContent = '1 / ' + g.querySelectorAll('.g-slide').length;
+    });
+    return true;
+  }
+  // Opens the pop-up for a card's button.
+  function openModal(btn){
+    if(!showCard(btn)) return;
+    overlay.classList.add('open'); lockScroll(true);  // show + lock scroll
+    closeBtn.focus();                                    // move focus into the pop-up
+    document.addEventListener('keydown', trapFocus);
+  }
+  // Hides the pop-up and returns focus to wherever we were before opening it.
+  function closeModal(){
+    bodyEl.querySelectorAll('audio, video').forEach(function(m){ m.pause(); });  // stop any audio when the pop-up closes
+    overlay.classList.remove('open'); lockScroll(false);
+    document.removeEventListener('keydown', trapFocus);
+    if(lastFocused) lastFocused.focus();
+  }
+  // Wire EVERY card (anything with data-modal="...") to open its pop-up.
+  document.querySelectorAll('[data-modal]').forEach(function(b){
+    b.addEventListener('click', function(){ openModal(b); });
+  });
+
+  // The arrows at the bottom of the pop-up move between the What I do cards,
+  // wrapping around at the ends. Project pop-ups don't show them.
+  var prevCard=document.getElementById('cardPrev'), nextCard=document.getElementById('cardNext');
+  var countEl=document.getElementById('cardCount'), statusEl=document.getElementById('cardStatus');
+  function neighbor(btn, step){
+    var cards=Array.prototype.slice.call(btn.closest('section').querySelectorAll('[data-modal]'));
+    return cards[(cards.indexOf(btn) + step + cards.length) % cards.length];
+  }
+  // Shows one card's content and updates the arrows. Closing the pop-up then
+  // returns to the card you were last reading.
+  function showCard(btn){
+    if(!fillModal(btn.getAttribute('data-modal'))) return false;
+    lastFocused=btn;
+    document.getElementById('cardNav').hidden = !btn.closest('#work');
+    var cards=Array.prototype.slice.call(btn.closest('section').querySelectorAll('[data-modal]'));
+    var n=cards.indexOf(btn) + 1;
+    countEl.textContent = n + ' / ' + cards.length;
+    statusEl.textContent = titleEl.textContent + ', ' + n + ' of ' + cards.length;
+    prevCard.setAttribute('aria-label', 'Previous: ' + neighbor(btn, -1).textContent.trim());
+    nextCard.setAttribute('aria-label', 'Next: ' + neighbor(btn, 1).textContent.trim());
+    if(btn.closest('#projects')) trackProject('project_card', btn.textContent.trim());
+    return true;
+  }
+  prevCard.addEventListener('click', function(){ showCard(neighbor(lastFocused, -1)); });
+  nextCard.addEventListener('click', function(){ showCard(neighbor(lastFocused, 1)); });
+
+  /* The two "Other projects" pop-ups contain their own mini-accordion. Because
+     that content is injected only when the pop-up opens, we listen on the pop-up
+     body and figure out which sub-item was clicked ("event delegation"). Same
+     expand/collapse idea as the Collaborate accordion above.
+     NOTE: we toggle a data-open attribute (which the CSS grid-row animates from)
+     rather than measuring panel.scrollHeight and animating max-height in pixels.
+     Measuring scrollHeight forces the browser to run a synchronous layout pass on
+     every click, and animating max-height forces another full layout on every
+     single animation frame while it grows/shrinks — inside a scrolling, fixed-
+     position pop-up, that repeated work was visibly stuttering (looked like the
+     background flashing between two grays). The grid-row approach needs neither. */
+  bodyEl.addEventListener('click', function(e){
+    var head = e.target.closest ? e.target.closest('.mp-head') : null;  // was a header clicked?
+    if(!head || !bodyEl.contains(head)) return;
+    var panel = document.getElementById(head.getAttribute('aria-controls'));
+    var open = head.getAttribute('aria-expanded') === 'true';
+    // Close the other sub-items so only one is open at a time.
+    bodyEl.querySelectorAll('.mp-head').forEach(function(h){
+      if(h!==head){ h.setAttribute('aria-expanded','false'); var p=document.getElementById(h.getAttribute('aria-controls')); if(p) p.removeAttribute('data-open'); }
+    });
+    // Toggle the clicked one.
+    if(open){ head.setAttribute('aria-expanded','false'); panel.removeAttribute('data-open'); }
+    else {
+      head.setAttribute('aria-expanded','true'); panel.setAttribute('data-open','true');
+      // the title without its footnote number
+      var t = head.querySelector('.mp-title').cloneNode(true);
+      t.querySelectorAll('sup').forEach(function(s){ s.remove(); });
+      trackProject('project_inside_card', t.textContent.trim());
+    }
+  });
+
+  // Gallery arrows: show the previous/next picture, wrapping around at the ends.
+  bodyEl.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.g-btn') : null;
+    if(!btn || !bodyEl.contains(btn)) return;
+    var gallery = btn.closest('.gallery');
+    var slides = gallery.querySelectorAll('.g-slide');
+    var current = 0;
+    slides.forEach(function(sl, i){ if(sl.classList.contains('is-active')) current = i; });
+    var next = (current + (btn.classList.contains('g-next') ? 1 : -1) + slides.length) % slides.length;
+    slides[current].classList.remove('is-active');
+    slides[next].classList.add('is-active');
+    gallery.querySelector('.g-count').textContent = (next + 1) + ' / ' + slides.length;
+  });
+
+  // Three ways to close the pop-up: the × button, clicking the dark backdrop,
+  // or pressing the Escape key.
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && overlay.classList.contains('open')) closeModal(); });
+})();
+</script>
+</body>
+</html>

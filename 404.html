@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+    <head>
+        <!-- charset: tells the browser to expect standard modern text (UTF-8). -->
+<meta charset="UTF-8" />
+<!-- viewport: makes the site scale correctly on phones instead of looking tiny. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- The text shown in the browser tab. -->
+<title>Page not found | Bettina's Personal Website</title>
+<!-- Keeps this error page out of search results. -->
+<meta name="robots" content="noindex" />
+<!-- Favicon: the circled "B" mark that shows in the browser tab / bookmarks.
+     It is an SVG (crisp at any size) embedded directly, matching the site logo. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
+<!-- The three lines below load two fonts from Google Fonts:
+     Cormorant Garamond (an elegant serif, used for headings) and
+     Work Sans (a clean sans-serif, used for body text). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     404 PAGE. Shown when someone opens a link that doesn't exist.
+     The first part of these styles (colors, fonts, menu bar) is copied from the
+     main site. If you change those there, change them here too.
+     The page's own styles start at "404 PAGE STYLES".
+     ========================================================================== */
+
+  /* ---------- THEME TOKENS ---------- */
+  :root, [data-theme="light"]{
+    --bg:#fafbfa;            /* page background (near-white) */
+    --panel:#ffffff;         /* cards, the nav bar, pop-ups (pure white) */
+    --ink:#23262a;           /* main text color (almost black) */
+    --ink-soft:#575c62;      /* secondary / muted text (grey) */
+    --line:#e2e6e3;          /* thin divider lines */
+    --line-strong:#c3cbc5;   /* slightly darker divider lines */
+    --sage:#e7efe8;          /* soft sage-green fill */
+    --accent-sage:#4a6553;   /* green accent (links, small labels) */
+    --shadow:0 18px 46px -22px rgba(35,38,42,0.28);  /* soft drop shadow */
+    --overlay:rgba(35,38,42,0.45);                   /* dim layer behind pop-ups */
+    --toggle-bg:#eef2ef;     /* Day/Night switch track background */
+    --toggle-knob:#4a6553;   /* Day/Night switch knob color */
+    --blue-wash:#e2ecf7;     /* pale blue fill (blog card panel) */
+    --accent-blue:#2c5a8c;   /* dark blue lettering on that panel */
+    --green-1:#4a6553; --green-1-ink:#ffffff;   /* About buttons: dark → light green */
+    --green-2:#c8dccd; --green-2-ink:#1f2e24;
+    --green-3:#f1f6f2; --green-3-ink:#1f2e24;
+    --venture-bg:#c8dccd;    /* green band behind the Seraphire section */
+    --venture-ink:#1f2e24;   /* headings on that band */
+    --venture-soft:#34453a;  /* body text on that band */
+    --venture-accent:#2c4535;/* small label + button on that band */
+    --venture-btn-ink:#ffffff;
+  }
+  /* The SAME variable names, but different values. When <html> has
+     data-theme="dark", the browser uses these instead — instantly restyling
+     the whole page for dark mode. Colors were chosen to stay easy to read
+     (good contrast) against the dark background. */
+  [data-theme="dark"]{
+    --bg:#181a1c;
+    --panel:#212426;
+    --ink:#e8eae7;
+    --ink-soft:#a9afb2;
+    --line:#2f3336;
+    --line-strong:#454b4e;
+    --sage:#1f2a22;
+    --accent-sage:#9cc2a6;
+    --shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+    --overlay:rgba(0,0,0,0.62);
+    --toggle-bg:#2f3336;
+    --toggle-knob:#9cc2a6;
+    --blue-wash:#1b2633;
+    --accent-blue:#9cc3ec;
+    --green-1:#83ad8f; --green-1-ink:#14201a;
+    --green-2:#c4e0cb; --green-2-ink:#14201a;
+    --green-3:#eef5f0; --green-3-ink:#14201a;
+    --venture-bg:#1f3527;
+    --venture-ink:#eef5f0;
+    --venture-soft:#cfe0d4;
+    --venture-accent:#bfe8cc;
+    --venture-btn-ink:#14201a;
+  }
+
+  /* box-sizing:border-box makes width/height include padding & borders, which
+     makes sizing predictable. The * means "apply to every element". */
+  *{ box-sizing:border-box; }
+  /* Smooth-scroll when jumping to a section; scroll-padding stops the sticky
+     header from covering the spot we land on. */
+  html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+  /* Accessibility: if the visitor's device is set to "reduce motion", turn off
+     smooth scrolling and all animations so nothing moves unexpectedly. */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation:none !important; transition:none !important; }
+  }
+  /* Base look of the page body: default font, size, and comfortable line height.
+     The transition makes the color swap smoothly when toggling dark mode. */
+  /* Never scroll sideways, even if something pokes past the edge. "clip" (unlike
+     "hidden") doesn't break the sticky menu bar. */
+  html{ overflow-x:clip; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    overflow-x:clip;
+    font-family:'Work Sans', system-ui, sans-serif; font-weight:400;
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    transition:background .3s ease, color .3s ease;
+  }
+  /* Headings reset + the ".display" class swaps in the elegant serif font. */
+  h1,h2,h3{ margin:0; font-weight:400; letter-spacing:.005em; text-wrap:balance; }
+  p{ text-wrap:pretty; }
+  /* Browser surfaces themed from the palette */
+  ::selection{ background:color-mix(in srgb, var(--accent-sage) 24%, transparent); color:var(--ink); }
+  input, textarea{ caret-color:var(--accent-sage); accent-color:var(--accent-sage); }
+  .display{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:400; letter-spacing:.01em; }
+
+  /* ---------- typed heading animation ----------
+     Headings marked with the attribute data-typed get a blinking "|" cursor
+     while they are being typed out by JavaScript. ::after adds that cursor
+     character after the text. The @keyframes below make it blink. */
+  [data-typed]{ min-height:1.1em; }   /* reserve a line of height so nothing jumps */
+  [data-typed].typing::after, [data-typed].done-caret::after{
+    content:"|"; display:inline-block; margin-left:.06em; color:var(--accent-sage);
+    font-weight:400; animation:caret 1s step-end infinite;
+  }
+  @keyframes caret{ 50%{ opacity:0; } }   /* halfway through, the cursor is invisible → blink */
+  @media (prefers-reduced-motion: reduce){
+    [data-typed].typing::after, [data-typed].done-caret::after{ animation:none; content:""; }
+  }
+
+  /* Links use the green accent; on hover they turn to the main text color. */
+  a{ color:var(--accent-sage); text-underline-offset:3px; text-decoration-thickness:1px; }
+  a:hover{ color:var(--ink); }
+  /* A clearly visible outline when navigating by keyboard (Tab key) — important
+     for accessibility. :focus-visible only shows it for keyboard users. */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-sage); outline-offset:3px; border-radius:2px; }
+
+  /* "Skip to main content" — hidden off-screen until focused with the keyboard,
+     then it appears so screen-reader / keyboard users can jump past the nav. */
+  .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip-link{ position:absolute; left:1em; top:1em; background:var(--ink); color:var(--bg); padding:.7em 1.1em; z-index:400; border:none; cursor:pointer; font:inherit; font-size:.85rem;
+    clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
+  .skip-link:focus{ clip-path:none; width:auto; height:auto; overflow:visible; }
+
+
+  /* Vertical spacing around each section, and two reusable width-limiting
+     wrappers that center content and stop lines from getting too wide. */
+  section{ padding:6rem 1.6rem; }
+  .wrap{ max-width:1080px; margin:0 auto; }
+  .wrap-narrow{ max-width:720px; margin:0 auto; }
+
+  /* ---------- navigation bar (the sticky header at the top) ----------
+     position:sticky keeps it pinned to the top as you scroll. The high z-index
+     (250) keeps it above everything else, including the full-screen mobile menu
+     so its close button stays reachable. */
+  header.nav{
+    position:sticky; top:0; z-index:250;
+    background:color-mix(in srgb, var(--bg) 90%, transparent);  /* slightly see-through */
+    backdrop-filter:blur(8px);   /* frosted-glass blur behind the bar */
+    border-bottom:1px solid var(--line);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .nav-in{ max-width:1080px; margin:0 auto; padding:.85rem 1.6rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .brand{ display:flex; align-items:center; gap:.7rem; text-decoration:none; color:var(--ink); background:none; border:none; cursor:pointer; font:inherit; padding:0; }
+  .brand .mark{ flex:none; width:34px; height:34px; border:1px solid var(--line-strong); border-radius:50%; display:grid; place-items:center; font-family:'Cormorant Garamond', serif; font-size:1.15rem; color:var(--accent-sage); }
+  .brand .name{ font-size:.95rem; letter-spacing:.04em; white-space:nowrap; }   /* always one line */
+  .nav-right{ display:flex; align-items:center; gap:1.4rem; }
+  .nav-links{ display:flex; gap:1.4rem; flex-wrap:wrap; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; list-style:none; margin:0; padding:0; }
+  .nav-link{ background:none; border:none; cursor:pointer; font:inherit; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); padding:0; }
+  .nav-link:hover, .nav-link:focus-visible{ color:var(--ink); }
+
+  /* hamburger button — hidden on wide screens */
+  .hamburger{
+    display:none; width:42px; height:42px; padding:9px; border:1px solid var(--line-strong);
+    border-radius:8px; background:var(--toggle-bg); cursor:pointer;
+    flex-direction:column; justify-content:center; gap:5px;
+  }
+  .hamburger .bar{ display:block; height:2px; width:100%; background:var(--ink); border-radius:2px; transition:transform .25s ease, opacity .2s ease; }
+  .hamburger[aria-expanded="true"] .bar:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] .bar:nth-child(2){ opacity:0; }
+  .hamburger[aria-expanded="true"] .bar:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* collapse to hamburger when crowded (seven menu items need ~1000px) */
+  @media (max-width:1000px){
+    .hamburger{ display:flex; }
+    #primaryNav{
+      position:fixed; inset:0;            /* pin to all four edges = fills the screen exactly */
+      width:100%; height:100%; height:100dvh;
+      background:var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      padding:5rem 1.5rem 2rem;
+      opacity:0; visibility:hidden;         /* hidden when closed: invisible + unclickable */
+      transition:opacity .28s ease, visibility .28s ease;
+      z-index:300; overflow-y:auto;         /* above the header so it fully covers the page */
+    }
+    #primaryNav.open{ opacity:1; visibility:visible; transition:opacity .28s ease, visibility 0s; }  /* shown only when the menu is open */
+    #primaryNav .nav-links{
+      flex-direction:column; flex-wrap:nowrap; gap:0; width:100%; max-width:360px; margin:0;
+      align-items:stretch; text-align:center;
+    }
+    #primaryNav .nav-links li{ border-bottom:1px solid var(--line); width:100%; }
+    #primaryNav .nav-links li:first-child{ border-top:1px solid var(--line); }
+    #primaryNav .nav-link{ display:block; width:100%; padding:1.25rem 0; font-size:1.1rem; color:var(--ink); text-align:center; }
+    /* The × close button only exists (and only shows) while the menu is open. */
+    #primaryNav.open .menu-close{ display:flex; }
+  }
+  @media (min-width:1001px){
+    .menu-close{ display:none; }   /* never shown on desktop */
+  }
+  /* Close (×) button that sits in the top-right of the full-screen mobile menu.
+     It's hidden by default and revealed by the rule above only when .open is set,
+     so it can never linger on screen after the menu closes. */
+  .menu-close{
+    display:none; position:fixed; top:1rem; right:1rem;
+    width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--line-strong); background:var(--panel); color:var(--ink);
+    cursor:pointer; align-items:center; justify-content:center;
+    font-size:1.6rem; line-height:1; z-index:320;   /* above the menu panel */
+  }
+  .menu-close:hover{ background:var(--sage); }
+
+  /* theme toggle */
+  .theme-toggle{
+    display:inline-flex; align-items:center; gap:.5em;
+    background:var(--toggle-bg); border:1px solid var(--line-strong); border-radius:100px;
+    padding:.3em .35em .3em .8em; cursor:pointer; color:var(--ink-soft); font:inherit; font-size:.75rem;
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+  .theme-toggle .track{ width:34px; height:18px; border-radius:100px; background:var(--line-strong); position:relative; transition:background .3s ease; }
+  .theme-toggle .knob{ position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--toggle-knob); transition:transform .3s ease; }
+  [data-theme="dark"] .theme-toggle .knob{ transform:translateX(16px); }
+  .theme-toggle .label-day{ display:inline; }
+  .theme-toggle .label-night{ display:none; }
+  [data-theme="dark"] .theme-toggle .label-day{ display:none; }
+  [data-theme="dark"] .theme-toggle .label-night{ display:inline; }
+
+  /* Phones: drop ", Ph.D." from the bar and tighten it, so the name fits on one line
+     beside the Day/Night switch and menu button. Smaller phones tighten a bit more. */
+  @media (max-width:480px){
+    .brand .name-suffix{ display:none; }
+    .nav-in{ gap:.6rem; padding-left:1.1rem; padding-right:1.1rem; }
+    .brand{ gap:.5rem; }
+    .brand .name{ font-size:.875rem; letter-spacing:.02em; }
+    .nav-right{ gap:.6rem; }
+  }
+  @media (max-width:384px){
+    .nav-in{ gap:.4rem; padding-left:.9rem; padding-right:.9rem; }
+    .brand{ gap:.4rem; }
+    .brand .name{ font-size:.8125rem; }
+    .nav-right{ gap:.4rem; }
+  }
+  @media (max-width:352px){
+    .nav-in{ gap:.3rem; padding-left:.6rem; padding-right:.6rem; }
+    .brand{ gap:.3rem; }
+    .brand .name{ font-size:.75rem; letter-spacing:.01em; }
+    .nav-right{ gap:.3rem; }
+    .theme-toggle{ gap:.35em; padding-left:.6em; letter-spacing:.03em; }
+  }
+
+  footer{ padding:2.4rem 1.6rem; border-top:1px solid var(--line); text-align:center; color:var(--ink-soft); font-size:.85rem; }
+  .btn{ font:inherit; font-size:.92rem; font-weight:500; letter-spacing:.02em; padding:.85em 1.7em; border-radius:100px; cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease, filter .2s ease, transform .15s ease; }
+  .btn-g1{ background:var(--green-1); color:var(--green-1-ink); border:1px solid var(--green-1); }
+  .btn-icon{ display:inline-flex; align-items:center; gap:.55em; text-decoration:none; }
+  .btn-g1:hover{ filter:brightness(.92); transform:translateY(-1px); color:var(--green-1-ink); }
+  .nav-link{ text-decoration:none; }
+
+  /* ---------- 404 PAGE STYLES ---------- */
+  :root, [data-theme="light"]{
+    --dusk-top:#dbe5df;  --dusk-low:#f1e8d5;   /* sky while the sun is down */
+    --day-top:#e6f1f3;   --day-low:#fafbf4;    /* sky while the sun is up */
+    --hill-back:#c8dccd; --hill-front:#a9c5b1;
+    --house:#4a6553;     --house-2:#3c5546;    --window:#2b3f33;
+    --panel-face:#2f4d63; --panel-line:#8fb0c6; --metal:#5d7265;
+    --sun:#e0a63f;       --lit:#ffd576;
+    --stars:0;
+  }
+  [data-theme="dark"]{
+    --dusk-top:#14181a;  --dusk-low:#1f2a24;
+    --day-top:#1b2b30;   --day-low:#2b4034;
+    --hill-back:#1f3527; --hill-front:#172a1e;
+    --house:#3a5545;     --house-2:#304839;    --window:#14201a;
+    --panel-face:#35566d; --panel-line:#86abc4; --metal:#6f8a7a;
+    --sun:#eebb5a;       --lit:#ffd576;
+    --stars:1;
+  }
+  /* --day goes from 0 (sun down) to 1 (sun high). The script updates it. */
+  .lost{
+    --day:0;
+    min-height:calc(100vh - 72px); min-height:calc(100dvh - 72px);
+    display:flex; flex-direction:column; overflow:hidden; text-align:center;
+    background:linear-gradient(
+      color-mix(in srgb, var(--day-top) calc(var(--day) * 100%), var(--dusk-top)),
+      color-mix(in srgb, var(--day-low) calc(var(--day) * 100%), var(--dusk-low)) 85%);
+  }
+  .lost-text{ padding:clamp(2rem,6vh,3.75rem) 1.6rem 0; position:relative; z-index:1; }
+  .lost h1{ font-size:clamp(2.3rem,5.4vw,3.9rem); line-height:1.08; }
+  .lost h1 .untyped{ visibility:hidden; }   /* letters waiting to be typed still hold their space */
+  .lost .lead{ margin:1rem auto 0; max-width:46ch; color:var(--ink); }
+  .lost .btn{ margin-top:1.6rem; }
+  .lost.powered .btn{ box-shadow:0 0 0 5px color-mix(in srgb, var(--lit) 55%, transparent); }
+  .lost .btn{ transition:background .2s ease, filter .2s ease, transform .15s ease, box-shadow .8s ease; }
+
+  .stage{ position:relative; flex:1 1 auto; min-height:390px; }
+  .stage svg{ position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible; user-select:none; -webkit-user-select:none; }
+  .numeral{ font-family:'Cormorant Garamond', Georgia, serif; font-size:310px; font-variant-numeric:lining-nums; fill:var(--accent-sage); text-anchor:middle; }
+  .hill-back{ fill:var(--hill-back); } .hill-front{ fill:var(--hill-front); }
+  .stars{ fill:#e8eae7; opacity:calc(var(--stars) * (1 - var(--day)) * .75); }
+
+  #sun{ cursor:grab; touch-action:none; outline:none; }   /* touch-action: dragging the sun doesn't scroll the page */
+  #sun.dragging{ cursor:grabbing; }
+  #sun .disc{ fill:var(--sun); }
+  #sun .glow{ fill:var(--sun); opacity:calc(.14 + var(--day) * .12); }
+  #sun .ray{ stroke:var(--sun); stroke-width:5; stroke-linecap:round; opacity:var(--day); }
+  #sun .ring{ fill:none; stroke:var(--ink); stroke-width:3; opacity:0; }
+  #sun:focus-visible .ring{ opacity:1; }
+  .sun-slot{ fill:none; stroke:var(--accent-sage); stroke-width:2; stroke-dasharray:3 11; stroke-linecap:round; opacity:0; transition:opacity .4s ease; }
+  .lost.risen .sun-slot{ opacity:.8; }
+  .hint{ font-family:'Work Sans', system-ui, sans-serif; font-size:19px; font-weight:500; fill:var(--ink); text-anchor:middle; }
+  .hint-arrow{ fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .hint-group{ transition:opacity .4s ease; pointer-events:none; }
+  .lost.touched .hint-group{ opacity:0; }
+  .hint-bob{ animation:bob 2.2s ease-in-out infinite; }
+  @keyframes bob{ 50%{ transform:translateY(-8px); } }
+
+  .house .wall{ fill:var(--house); } .house:nth-child(4n) .wall, .house:nth-child(4n+1) .wall{ fill:var(--house-2); }
+  .house .win{ fill:var(--window); transition:fill .7s ease; }
+  .house .halo{ fill:url(#haloFill); opacity:0; transition:opacity .9s ease; }
+  .house.on .win{ fill:var(--lit); }
+  .house.on .halo{ opacity:calc(.8 - var(--day) * .35); }
+  .pv{ fill:var(--panel-face); } .pv-line{ stroke:var(--panel-line); stroke-width:1.4; }
+  .post{ stroke:var(--metal); stroke-width:5; stroke-linecap:round; }
+
+  /* Battery meter + message at the foot of the scene */
+  .power{ position:absolute; left:0; right:0; bottom:1.1rem; padding:0 1.6rem; color:var(--venture-ink); pointer-events:none; }
+  .battery{ display:inline-flex; align-items:center; gap:.7rem; font-size:.88rem; font-weight:500; font-variant-numeric:tabular-nums; }
+  .battery-shell{ position:relative; width:86px; height:20px; border:2px solid currentColor; border-radius:5px; padding:2px; }
+  .battery-shell::after{ content:""; position:absolute; right:-6px; top:4px; width:4px; height:8px; border-radius:0 2px 2px 0; background:currentColor; }
+  .battery-fill{ display:block; height:100%; width:100%; border-radius:2px; background:currentColor; transform:scaleX(0); transform-origin:left; }
+  #percent{ min-width:7.4em; text-align:left; }
+  .story{ margin:.35rem auto 0; min-height:3.2em; max-width:44ch; font-size:.95rem; line-height:1.6; text-wrap:balance; }
+</style>
+<!-- Google Analytics (only runs on the live site, so local previews are not counted) -->
+<script>
+if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-DT8XM1FSG5';
+  document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-DT8XM1FSG5');
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ===== TOP NAVIGATION BAR ===== (same as the main site, but these are links
+     that go back to each section of the home page) -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" data-home aria-label="Bettina K. Arkhurst, home">
+      <span class="mark" aria-hidden="true">B</span>
+      <span class="name">Bettina K. Arkhurst<span class="name-suffix">, Ph.D.</span></span>
+    </a>
+    <div class="nav-right">
+      <nav id="primaryNav" aria-label="Sections">
+        <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">&times;</button>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="/#about" data-home="#about">About</a></li>
+          <li><a class="nav-link" href="/#venture" data-home="#venture">Venture</a></li>
+          <li><a class="nav-link" href="/#work" data-home="#work">What I do</a></li>
+          <li><a class="nav-link" href="/#skills" data-home="#skills">Skills</a></li>
+          <li><a class="nav-link" href="/#projects" data-home="#projects">Projects</a></li>
+          <li><a class="nav-link" href="/#contact" data-home="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Night mode">
+        <span class="label-day">Day</span>
+        <span class="label-night">Night</span>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="lost" tabindex="-1" style="outline:none">
+  <div class="lost-text">
+    <h1 class="display" id="lostTitle">This page is off the grid</h1>
+    <p class="lead">The page you’re looking for doesn’t exist, or it has moved.</p>
+    <a class="btn btn-g1 btn-icon" href="/" data-home>Return home</a>
+  </div>
+
+  <!-- The scene: 4, sun, 4. Houses and stars are drawn in by the script below. -->
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="-800 0 1600 560" preserveAspectRatio="xMidYMax slice" role="group" aria-label="404. A small neighborhood with solar panels, waiting for sunlight.">
+      <defs><radialGradient id="haloFill"><stop offset="0" stop-color="#ffd576" stop-opacity=".9"/><stop offset="1" stop-color="#ffd576" stop-opacity="0"/></radialGradient></defs>
+      <g class="stars" id="stars"></g>
+      <circle class="sun-slot" cx="0" cy="282" r="80"/>
+      <g id="hint" class="hint-group" aria-hidden="true"><g class="hint-bob">
+        <path class="hint-arrow" d="M0 178v-26M-9 161l9-9 9 9"/>
+        <text class="hint" x="0" y="136">Lift the sun</text>
+      </g></g>
+      <g id="sun" transform="translate(0 282)" tabindex="0" role="slider" aria-label="Sun height" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <circle class="glow" r="112"/>
+        <g id="rays"></g>
+        <circle class="disc" r="78"/>
+        <circle class="ring" r="90"/>
+      </g>
+      <g aria-hidden="true">
+        <text class="numeral" x="-158" y="370">4</text>
+        <text class="numeral" x="158" y="370">4</text>
+        <path class="hill-back" d="M-3000 420C-2500 330-2000 350-1500 392S-800 350-420 367C-250 369 250 369 420 367S1000 330 1500 384 2500 340 3000 410V900H-3000Z"/>
+        <g id="houses"></g>
+        <path class="hill-front" d="M-3000 470C-2300 430-1600 474-1000 452S-300 440 0 446 600 462 1000 448 2300 470 3000 440V900H-3000Z"/>
+        <g id="panels"></g>
+      </g>
+    </svg>
+    <div class="power" id="power">
+      <div class="battery"><span class="battery-shell" aria-hidden="true"><span class="battery-fill" id="fill"></span></span><span id="percent">0% charged</span></div>
+      <p class="story" id="story" aria-live="polite">Drag the sun into the sky to get the lights back on.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2027 Bettina K. Arkhurst, Ph.D. </p>
+</footer>
+
+<script>
+(function(){
+  /* ===== 1. WHERE "HOME" IS =====
+     "/" is right when the site lives at the top of its address (example.com/).
+     If it lives in a folder (example.com/my-site/), change HOME to "/my-site/". */
+  var HOME = '/';
+  // While previewing on your own computer, open index.html directly.
+  if(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) HOME = 'index.html';
+  document.querySelectorAll('[data-home]').forEach(function(a){ a.setAttribute('href', HOME + a.getAttribute('data-home')); });
+
+  /* ===== 2. DAY / NIGHT SWITCH AND PHONE MENU (same behavior as the main site) ===== */
+  var root = document.documentElement, toggle = document.getElementById('themeToggle');
+  function applyTheme(t){ root.setAttribute('data-theme', t); toggle.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  toggle.addEventListener('click', function(){ applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var hamburger = document.getElementById('hamburger'), primaryNav = document.getElementById('primaryNav'), menuClose = document.getElementById('menuClose');
+  function setMenu(open){
+    if(primaryNav.classList.contains('open') === open) return;
+    primaryNav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    root.style.overflow = open ? 'hidden' : '';
+    (open ? menuClose : hamburger).focus({ preventScroll:true });
+  }
+  hamburger.addEventListener('click', function(){ setMenu(!primaryNav.classList.contains('open')); });
+  menuClose.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 1000) setMenu(false); });
+
+  /* ===== 3. TYPED HEADING ===== */
+  (function(){
+    if(still) return;
+    var h = document.getElementById('lostTitle'), full = h.textContent, i = 0;
+    h.innerHTML = '<span class="sr-only"></span><span aria-hidden="true"><span></span><span class="untyped"></span></span>';
+    h.firstChild.textContent = full;
+    var seen = h.lastChild.firstChild, rest = h.lastChild.lastChild;
+    (function step(){
+      seen.textContent = full.slice(0, i); rest.textContent = full.slice(i);
+      if(i++ < full.length) setTimeout(step, 60);
+    })();
+  })();
+
+  /* ===== 4. DRAW THE SCENE ===== */
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(id){ return document.getElementById(id); }
+  function draw(parent, tag, attrs){
+    var el = document.createElementNS(NS, tag);
+    for(var k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el); return el;
+  }
+  // Houses: [center x, ground y, width, wall height, kind]. They light up in this order.
+  var houses = [
+    [-92,428,50,34,'home'], [96,428,54,36,'home'], [-168,430,62,40,'hall'], [172,430,46,62,'flats'],
+    [-236,430,44,32,'home'], [240,432,52,36,'home'], [-330,430,48,70,'flats'], [330,434,66,40,'hall'],
+    [-415,430,52,36,'home'], [420,436,50,36,'home'], [-520,432,56,38,'home'], [520,436,48,58,'flats'],
+    [-630,434,46,62,'flats'], [625,434,54,36,'home'], [-740,434,54,36,'home'], [735,432,62,40,'hall'],
+    [-860,434,50,36,'home'], [850,430,50,36,'home']
+  ].map(function(h){
+    var x = h[0], y = h[1], w = h[2], t = h[3], top = y - t, g = draw($('houses'), 'g', { 'class':'house' });
+    draw(g, 'ellipse', { 'class':'halo', cx:x, cy:y - t/2, rx:w*1.15, ry:t*1.3 });
+    function win(wx, wy, ww, wh){ draw(g, 'rect', { 'class':'win', x:wx, y:wy, width:ww, height:wh, rx:1 }); }
+    if(h[4] === 'flats'){
+      draw(g, 'path', { 'class':'wall', d:'M'+(x-w/2)+' '+(y+26)+'V'+top+'H'+(x+w/2)+'V'+(y+26)+'Z' });
+      for(var r = 0; r < 3; r++) for(var c = 0; c < 3; c++) win(x - w/2 + 6 + c*(w-12-8)/2, top + 8 + r*17, 8, 10);
+    } else {
+      var rise = h[4] === 'hall' ? 20 : 26;
+      draw(g, 'path', { 'class':'wall', d:'M'+(x-w/2)+' '+(y+26)+'V'+top+'H'+(x-w/2-5)+'L'+x+' '+(top-rise)+'L'+(x+w/2+5)+' '+top+'H'+(x+w/2)+'V'+(y+26)+'Z' });
+      if(h[4] === 'hall') for(var k = 0; k < 3; k++) win(x - w/2 + 9 + k*(w-18-9)/2, top + 9, 9, 16);
+      else { win(x - w/2 + 9, top + 9, 11, 12); win(x + w/2 - 20, top + 9, 11, 12); }
+    }
+    return g;
+  });
+  // Solar panels that turn to face the sun
+  var panels = [-150, 0, 150].map(function(x){
+    var y = 496, g = draw($('panels'), 'g', { transform:'translate('+x+' '+y+')' });
+    draw(g, 'path', { 'class':'post', d:'M0 0V34' });
+    var face = draw(g, 'g', {});
+    draw(face, 'rect', { 'class':'pv', x:-46, y:-6, width:92, height:12, rx:2 });
+    [-23, 0, 23].forEach(function(l){ draw(face, 'path', { 'class':'pv-line', d:'M'+l+' -6V6' }); });
+    return { x:x, y:y, face:face };
+  });
+  for(var a = 0; a < 12; a++) draw($('rays'), 'path', { 'class':'ray', d:'M0 -94V-108', transform:'rotate('+a*30+')' });
+  for(var s = 0; s < 90; s++) draw($('stars'), 'circle', { cx:(s*467)%2600-1300, cy:(s*s*31+s*57)%330-60, r:1+(s%3)*.5 });
+
+  /* ===== 5. THE SUN, THE BATTERY AND THE LIGHTS ===== */
+  var lost = $('main'), stage = $('stage'), svg = $('scene'), sun = $('sun');
+  var REST = { x:0, y:282 };                       // the sun's place as the "0" in 404
+  var pos = { x:0, y:282 }, goal = { x:0, y:282 };  // where it is, and where it is heading
+  var view = { x:-800, y:0, w:1600, scale:1 }, charge = 0, chapter = 0, last = 0, running = false;
+  var STORY = [
+    'Drag the sun into the sky to get the lights back on.',
+    'The panels are charging the neighborhood battery.',
+    'The lights are back on! This page is still missing, but home is one click away.',
+    'The sun is down and the lights are still on. That’s what batteries are for.',
+    'The battery is only partly charged. Lift the sun again to finish the job.'
+  ];
+
+  // Fit the scene to the screen: always show 4-0-4, and more hills on wider screens.
+  function fit(){
+    var W = stage.clientWidth, H = stage.clientHeight; if(!W || !H) return;
+    var foot = $('power').offsetHeight + 26;                 // room for the battery meter and message
+    view.scale = Math.min((H - foot) / 535, W / 500);
+    view.w = W / view.scale; view.x = -view.w / 2; view.y = 535 - (H - foot) / view.scale;
+    svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + H / view.scale);
+    aim(goal.x, goal.y);
+  }
+  function topY(){ return view.y + 92; }
+  function aim(x, y){
+    var side = Math.max(0, view.w / 2 - 88);
+    goal.x = Math.max(-side, Math.min(side, x));
+    goal.y = Math.max(topY(), Math.min(REST.y, y));
+    if(REST.y - goal.y < 18 && Math.abs(goal.x) < 40){ goal.x = REST.x; goal.y = REST.y; }   // snap back into the 404
+    wake();
+  }
+  function height(){ return Math.max(0, Math.min(1, (REST.y - pos.y) / (REST.y - topY()))); }
+
+  function render(){
+    var h = height(), up = h > .06 || Math.abs(pos.x) > 40;
+    sun.setAttribute('transform', 'translate(' + pos.x.toFixed(1) + ' ' + pos.y.toFixed(1) + ')');
+    lost.style.setProperty('--day', h.toFixed(3));
+    lost.classList.toggle('risen', up);
+    panels.forEach(function(p){
+      var angle = Math.atan2(pos.x - p.x, p.y - pos.y) * 180 / Math.PI;
+      p.face.setAttribute('transform', 'rotate(' + Math.max(-52, Math.min(52, angle)).toFixed(1) + ')');
+    });
+    var pct = Math.floor(charge * 100 + 1e-6);
+    $('fill').style.transform = 'scaleX(' + charge.toFixed(3) + ')';
+    $('percent').textContent = pct + '% charged';
+    // Only count the houses that fit on this screen, so the last light always comes on at 100%.
+    var shown = houses.filter(function(g, i){ return i < 4 || view.w > 2 * Math.abs([0,0,0,0,236,240,330,330,415,420,520,520,630,625,740,735,860,850][i]) - 40; });
+    shown.forEach(function(g, i){ g.classList.toggle('on', charge >= (i + 1) / shown.length - 1e-6); });
+    lost.classList.toggle('powered', charge >= 1);
+    var now = charge >= 1 ? (h <= .06 ? 3 : 2) : (charge > 0 ? (h > .06 ? 1 : 4) : 0);
+    if(now !== chapter){ chapter = now; $('story').textContent = STORY[now]; }
+    var v = Math.round(h * 100);
+    sun.setAttribute('aria-valuenow', v);
+    sun.setAttribute('aria-valuetext', v === 0 ? 'Down' : v + '% up');
+  }
+
+  // Runs only while something is moving or charging, then stops.
+  function wake(){ if(!running){ running = true; last = 0; requestAnimationFrame(tick); } }
+  function tick(t){
+    var dt = last ? Math.min(.3, (t - last) / 1000) : 0; last = t;
+    var ease = still ? 1 : 1 - Math.exp(-dt * 14);
+    pos.x += (goal.x - pos.x) * ease; pos.y += (goal.y - pos.y) * ease;
+    var settled = Math.abs(goal.x - pos.x) + Math.abs(goal.y - pos.y) < .3;
+    if(settled){ pos.x = goal.x; pos.y = goal.y; }
+    var h = height();
+    if(h > .06 && charge < 1) charge = Math.min(1, charge + dt * h / 4.5);   // a high sun fills it in about 4.5 seconds
+    render();
+    if(!settled || (h > .06 && charge < 1)) requestAnimationFrame(tick); else running = false;
+  }
+
+  function toScene(e){ var r = svg.getBoundingClientRect(); return { x:view.x + (e.clientX - r.left) / view.scale, y:view.y + (e.clientY - r.top) / view.scale }; }
+  var grab = null;
+  sun.addEventListener('pointerdown', function(e){
+    if(e.button) return;
+    var p = toScene(e); grab = { x:p.x - pos.x, y:p.y - pos.y };
+    sun.setPointerCapture(e.pointerId); sun.classList.add('dragging'); lost.classList.add('touched');
+  });
+  sun.addEventListener('pointermove', function(e){ if(grab){ var p = toScene(e); aim(p.x - grab.x, p.y - grab.y); } });
+  function drop(){ grab = null; sun.classList.remove('dragging'); }
+  sun.addEventListener('pointerup', drop); sun.addEventListener('pointercancel', drop);
+  // Keyboard: arrow keys move the sun; Home puts it down, End lifts it all the way.
+  sun.addEventListener('keydown', function(e){
+    var m = { ArrowUp:[0,-24], ArrowDown:[0,24], ArrowLeft:[-40,0], ArrowRight:[40,0], PageUp:[0,-70], PageDown:[0,70] }[e.key];
+    if(m) aim(goal.x + m[0], goal.y + m[1]);
+    else if(e.key === 'Home') aim(REST.x, REST.y);
+    else if(e.key === 'End') aim(goal.x, topY());
+    else return;
+    e.preventDefault(); lost.classList.add('touched');
+  });
+
+  window.addEventListener('resize', fit);
+  if('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+  fit(); render();
+})();
+</script>
+</body>
+</html>
