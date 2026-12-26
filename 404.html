@@ -596,6 +596,11 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
   sun.addEventListener('pointermove', function(e){ if(grab){ var p = toScene(e); aim(p.x - grab.x, p.y - grab.y); } });
   function drop(){ grab = null; sun.classList.remove('dragging'); }
   sun.addEventListener('pointerup', drop); sun.addEventListener('pointercancel', drop);
+  // Phones: keep the page still while a finger is on the sun. (iPhones can ignore the
+  // touch-action style on shapes inside a drawing.) Swiping anywhere else still scrolls.
+  ['touchstart', 'touchmove'].forEach(function(type){
+    sun.addEventListener(type, function(e){ if(e.cancelable) e.preventDefault(); }, { passive:false });
+  });
   // Keyboard: arrow keys move the sun; Home puts it down, End lifts it all the way.
   sun.addEventListener('keydown', function(e){
     var m = { ArrowUp:[0,-24], ArrowDown:[0,24], ArrowLeft:[-40,0], ArrowRight:[40,0], PageUp:[0,-70], PageDown:[0,70] }[e.key];
