@@ -6,12 +6,13 @@
 <meta charset="UTF-8" />
 <!-- viewport: makes the site scale correctly on phones instead of looking tiny. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta property="og:type" content="website" />
+<meta name="author" content="Bettina Arkhurst">
 <!-- The text shown in the browser tab. -->
 <title>Bettina's Personal Website</title>
 <!-- A one-line summary search engines may show under the page's title. -->
-<meta name="description" content="Bettina K. Arkhurst, Ph.D. — founder, engineer, and researcher working on responsible technology and community-centered infrastructure." />
-<!-- Favicon: the circled "B" mark that shows in the browser tab / bookmarks.
-     It is an SVG (crisp at any size) embedded directly, matching the site logo. -->
+<meta name="description" content="Bettina K. Arkhurst, Ph.D. - responsible tech founder, engineer, and researcher" />
+<meta property="og:title" content="Bettina's Personal Website" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjMyIiBmaWxsPSIjZmZmZmZmIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNjU1MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjMyIiB5PSIzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBDb3Jtb3JhbnQgR2FyYW1vbmQsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSIjNGE2NTUzIj5CPC90ZXh0Pgo8L3N2Zz4=" />
 <!-- The three lines below load two fonts from Google Fonts:
@@ -973,21 +974,18 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
       <div class="grid three">
         <article class="card">
           <span class="card-thumb"><img src="graphics/cards/earthglow.jpg" alt="" loading="lazy"></span>
-          <span class="kicker">Renewable energy</span>
           <h3><button type="button" class="card-btn" data-modal="p1">Equitable Energy Technologies Research</button></h3>
           <p>Research on designing and deploying more equitable energy systems from the earliest stages of development.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
         </article>
         <article class="card">
           <span class="card-thumb"><img src="graphics/cards/embosight-images.jpg" alt="" loading="lazy"></span>
-          <span class="kicker">Accessibility</span>
           <h3><button type="button" class="card-btn" data-modal="p3">EmboSight Tactile Display</button></h3>
           <p>A vibration-actuated pin display letting people with visual impairments interact with on-screen images.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
         </article>
         <article class="card">
           <span class="card-thumb"><img src="graphics/cards/yoyoassembly.jpg" alt="" loading="lazy"></span>
-          <span class="kicker">6 projects</span>
           <h3><button type="button" class="card-btn" data-modal="other_tech">Other technical projects</button></h3>
           <p>Probe design, composting, water filtration, robotics, and more from graduate and undergraduate work.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
@@ -998,21 +996,18 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
       <div class="grid three">
         <article class="card">
           <span class="card-thumb"><img class="on-black" src="graphics/cards/BITL%20Icon.jpg" alt="" loading="lazy"></span>
-          <span class="kicker">Science communication</span>
           <h3><button type="button" class="card-btn" data-modal="p7">Before It's Too Late Podcast</button></h3>
           <p>A podcast exploring the ethical questions and conversations around emerging science and technology.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
         </article>
         <article class="card">
           <span class="card-thumb card-thumb-type" aria-hidden="true">Thoughts &amp; ideas</span>
-          <span class="kicker">Writing</span>
           <h3><button type="button" class="card-btn" data-modal="blog">On the Blog</button></h3>
           <p>A series of my thoughts on a range of topics - some personal and some professional.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
         </article>
         <article class="card">
           <span class="card-thumb"><img src="graphics/cards/star-closing-ceremony.jpg" alt="" loading="lazy"></span>
-          <span class="kicker">8 projects</span>
           <h3><button type="button" class="card-btn" data-modal="other_passion">Other passion projects</button></h3>
           <p>Engineering equity, policy, mental health, food access, and more.</p>
           <span class="more-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="ex-out"><path d="M14.5 4.5H19.5V9.5"></path><path d="M19.5 4.5L13.5 10.5"></path></g><g class="ex-in"><path d="M9.5 19.5H4.5V14.5"></path><path d="M4.5 19.5L10.5 13.5"></path></g></svg></span>
@@ -1038,7 +1033,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
           <a class='m-link' href='https://orcid.org/0000-0001-6830-8317' target='_blank' rel='noopener'>ORCID</a>.</p>
         <div class='mp-list'>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r1'><span class='mp-titles'><span class='mp-title'>Incorporating energy justice throughout clean-energy R&amp;D<sup>5</sup></span><span class='mp-meta'>Journal Article</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r1'><span class='mp-titles'><span class='mp-title'>Incorporating energy justice throughout clean-energy R&amp;D<sup>5</sup></span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='p1r1' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1055,7 +1050,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r2'><span class='mp-titles'><span class='mp-title'>JUST-R Metrics Framework</span><span class='mp-meta'>Public Tool · Process</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r2'><span class='mp-titles'><span class='mp-title'>JUST-R Metrics Framework</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='p1r2' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1081,7 +1076,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r3'><span class='mp-titles'><span class='mp-title'>Justice-Embedded Requirements Engineering (JERE)</span><span class='mp-meta'>Tool · Process</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r3'><span class='mp-titles'><span class='mp-title'>Justice-Embedded Requirements Engineering (JERE)</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='p1r3' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1096,7 +1091,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r4'><span class='mp-titles'><span class='mp-title'>Communities Reimagining Energy (CoRE)</span><span class='mp-meta'>Initiative</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='p1r4'><span class='mp-titles'><span class='mp-title'>Communities Reimagining Energy (CoRE)</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='p1r4' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1138,7 +1133,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
       <template id="popup-other_tech" data-title="Other technical projects" data-meta="Graduate &amp; undergraduate engineering work">
         <div class='mp-list'>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt0'><img class='mp-thumb' src='graphics/thumbs/electrothermalicon.png' alt=''><span class='mp-titles'><span class='mp-title'>High-Temperature Electrothermal Probe</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt0'><img class='mp-thumb' src='graphics/thumbs/electrothermalicon.png' alt=''><span class='mp-titles'><span class='mp-title'>High-Temperature Electrothermal Probe</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt0' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1171,7 +1166,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt1'><img class='mp-thumb' src='graphics/thumbs/Composticon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>An Upgraded Composting System</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt1'><img class='mp-thumb' src='graphics/thumbs/Composticon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>An Upgraded Composting System</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt1' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1206,7 +1201,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt2'><img class='mp-thumb' src='graphics/thumbs/Filter%20Image.png' alt=''><span class='mp-titles'><span class='mp-title'>Senior Thesis: Xylem Water Filters</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt2'><img class='mp-thumb' src='graphics/thumbs/Filter%20Image.png' alt=''><span class='mp-titles'><span class='mp-title'>Senior Thesis: Xylem Water Filters</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt2' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1240,7 +1235,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt3'><img class='mp-thumb' src='graphics/thumbs/mousevricon.png' alt=''><span class='mp-titles'><span class='mp-title'>Virtual Reality System for Mice</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt3'><img class='mp-thumb' src='graphics/thumbs/mousevricon.png' alt=''><span class='mp-titles'><span class='mp-title'>Virtual Reality System for Mice</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt3' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1273,7 +1268,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt4'><img class='mp-thumb' src='graphics/thumbs/finalyoyofront.jpg' alt=''><span class='mp-titles'><span class='mp-title'>The Yo-Yodeler</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt4'><img class='mp-thumb' src='graphics/thumbs/finalyoyofront.jpg' alt=''><span class='mp-titles'><span class='mp-title'>The Yo-Yodeler</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt4' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1311,7 +1306,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt5'><img class='mp-thumb' src='graphics/thumbs/inchwormicon2.png' alt=''><span class='mp-titles'><span class='mp-title'>The Inchworm</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpt5'><img class='mp-thumb' src='graphics/thumbs/inchwormicon2.png' alt=''><span class='mp-titles'><span class='mp-title'>The Inchworm</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpt5' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1389,7 +1384,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
       <template id="popup-other_passion" data-title="Other passion projects" data-meta="Graduate &amp; undergraduate community and policy work">
         <div class='mp-list'>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppJ40'><img class='mp-thumb' src='graphics/thumbs/justice40.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Justice40 Policy Position Paper</span><span class='mp-meta'>Journal of Science Policy &amp; Governance</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppJ40'><img class='mp-thumb' src='graphics/thumbs/justice40.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Justice40 Policy Position Paper</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mppJ40' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1405,7 +1400,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppMH'><img class='mp-thumb' src='graphics/thumbs/mhc-social.jpg' alt=''><span class='mp-titles'><span class='mp-title'>ME Graduate Student Mental Health Committee</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppMH'><img class='mp-thumb' src='graphics/thumbs/mhc-social.jpg' alt=''><span class='mp-titles'><span class='mp-title'>ME Graduate Student Mental Health Committee</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mppMH' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1432,7 +1427,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp1'><img class='mp-thumb' src='graphics/thumbs/star-closing-ceremony.jpg' alt=''><span class='mp-titles'><span class='mp-title'>STAR Internship Program</span><span class='mp-meta'>NREL</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp1'><img class='mp-thumb' src='graphics/thumbs/star-closing-ceremony.jpg' alt=''><span class='mp-titles'><span class='mp-title'>STAR Internship Program</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpp1' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1448,7 +1443,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp0'><img class='mp-thumb' src='graphics/thumbs/dcicon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Quantifying Political Power</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp0'><img class='mp-thumb' src='graphics/thumbs/dcicon.jpg' alt=''><span class='mp-titles'><span class='mp-title'>Quantifying Political Power</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpp0' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1475,7 +1470,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppIEE'><img class='mp-thumb' src='graphics/thumbs/IEEicon.png' alt=''><span class='mp-titles'><span class='mp-title'>Institute for Engineering Equity (IEE)</span><span class='mp-meta'>Georgia Tech</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mppIEE'><img class='mp-thumb' src='graphics/thumbs/IEEicon.png' alt=''><span class='mp-titles'><span class='mp-title'>Institute for Engineering Equity (IEE)</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mppIEE' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1492,7 +1487,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp5'><img class='mp-thumb' src='graphics/thumbs/covidhackathonicon.png' alt=''><span class='mp-titles'><span class='mp-title'>COVID-19 Policy Hackathon</span><span class='mp-meta'>Virtual</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp5'><img class='mp-thumb' src='graphics/thumbs/covidhackathonicon.png' alt=''><span class='mp-titles'><span class='mp-title'>COVID-19 Policy Hackathon</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpp5' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1508,7 +1503,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp3'><img class='mp-thumb' src='graphics/thumbs/raklogo.png' alt=''><span class='mp-titles'><span class='mp-title'>MIT Random Acts of Kindness Week</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp3'><img class='mp-thumb' src='graphics/thumbs/raklogo.png' alt=''><span class='mp-titles'><span class='mp-title'>MIT Random Acts of Kindness Week</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpp3' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
@@ -1528,7 +1523,7 @@ if (/^(www\.)?bettinark\.com$/.test(location.hostname)) {
             </div>
           </div>
           <div class='mp-item'>
-            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp4'><img class='mp-thumb' src='graphics/thumbs/Caseicon.png' alt=''><span class='mp-titles'><span class='mp-title'>CASE Food Insecurity Team</span><span class='mp-meta'>MIT</span></span><span class='mp-icon' aria-hidden='true'></span></button>
+            <button type='button' class='mp-head' aria-expanded='false' aria-controls='mpp4'><img class='mp-thumb' src='graphics/thumbs/Caseicon.png' alt=''><span class='mp-titles'><span class='mp-title'>CASE Food Insecurity Team</span></span><span class='mp-icon' aria-hidden='true'></span></button>
             <div class='mp-panel' id='mpp4' role='region'>
               <div class='mp-panel-inner'>
                 <div class='gallery'>
